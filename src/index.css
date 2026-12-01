@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  html {
+    background-color: #0e0e0e;
+    color: #f4f4f2;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #0e0e0e;
+    color: #f4f4f2;
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-ready,
+  body.custom-cursor-ready a,
+  body.custom-cursor-ready button,
+  body.custom-cursor-ready [data-cursor] {
+    cursor: none;
+  }
+}
+
+.tabular-telemetry {
+  font-variant-numeric: tabular-nums;
+}
+
+.swiss-grid-bg {
+  background-size: 96px 96px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Acid Volt corner targeting reticles — pure CSS "+" hairlines        */
+/* ------------------------------------------------------------------ */
+.reticle {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.25s ease-out;
+}
+
+.reticle::before,
+.reticle::after {
+  content: '';
+  position: absolute;
+  background: #b8f200;
+}
+
+.reticle::before {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.reticle::after {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.reticle-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  background: #ff1675;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.reticle-tl { top: -13px; left: -13px; transform: translate(22px, 22px) rotate(45deg); }
+.reticle-tr { top: -13px; right: -13px; transform: translate(-22px, 22px) rotate(45deg); }
+.reticle-bl { bottom: -13px; left: -13px; transform: translate(22px, -22px) rotate(45deg); }
+.reticle-br { bottom: -13px; right: -13px; transform: translate(-22px, -22px) rotate(45deg); }
+
+.group:hover .reticle,
+.group:focus-visible .reticle,
+.drop-plate[data-active='1'] .reticle {
+  opacity: 1;
+  transform: translate(0, 0) rotate(0deg);
+}
+
+/* ------------------------------------------------------------------ */
+/* Spatial path waypoints                                              */
+/* ------------------------------------------------------------------ */
+.spatial-wp line,
+.spatial-wp rect {
+  stroke: rgba(244, 244, 242, 0.28);
+  stroke-width: 1;
+  fill: none;
+  transition: stroke 0.35s ease-out;
+}
+
+.spatial-wp text {
+  fill: rgba(244, 244, 242, 0.35);
+  font: 700 10px 'Space Grotesk', sans-serif;
+  letter-spacing: 0.1em;
+  transition: fill 0.35s ease-out;
+}
+
+.spatial-wp[data-active='1'] line,
+.spatial-wp[data-active='1'] rect {
+  stroke: #b8f200;
+}
+
+.spatial-wp[data-active='1'] rect {
+  fill: #b8f200;
+}
+
+.spatial-wp[data-active='1'] text {
+  fill: #b8f200;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reticle {
+    transition: opacity 0.2s linear;
+  }
+}

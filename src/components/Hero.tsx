@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import TopographicCanvas from './TopographicCanvas';
@@ -20,19 +20,23 @@ export default function Hero({ isReady }: HeroProps) {
   const plateFrameRef = useRef<HTMLDivElement>(null);
   const lineTopRef = useRef<HTMLSpanElement>(null);
   const lineBottomRef = useRef<HTMLSpanElement>(null);
-  const [coords, setCoords] = useState('-6.9175° S // 107.6191° E');
+  const coordsRef = useRef<HTMLSpanElement>(null);
 
-  // Live mouse-reactive Bandung coordinates
+  // Live mouse-reactive Bandung coordinates (DOM ref update, zero React re-renders)
   useEffect(() => {
     let raf = 0;
     const handleMouseMove = (e: MouseEvent) => {
-      if (raf) return;
+      if (raf || window.scrollY > window.innerHeight) return;
+      const clientX = e.clientX;
+      const clientY = e.clientY;
       raf = window.requestAnimationFrame(() => {
-        const nx = e.clientX / Math.max(window.innerWidth, 1) - 0.5;
-        const ny = e.clientY / Math.max(window.innerHeight, 1) - 0.5;
-        const lat = (BASE_LAT + ny * 0.0142).toFixed(4);
-        const lng = (BASE_LNG + nx * 0.0186).toFixed(4);
-        setCoords(`-${lat}° S // ${lng}° E`);
+        if (coordsRef.current) {
+          const nx = clientX / Math.max(window.innerWidth, 1) - 0.5;
+          const ny = clientY / Math.max(window.innerHeight, 1) - 0.5;
+          const lat = (BASE_LAT + ny * 0.0142).toFixed(4);
+          const lng = (BASE_LNG + nx * 0.0186).toFixed(4);
+          coordsRef.current.textContent = `-${lat}° S // ${lng}° E`;
+        }
         raf = 0;
       });
     };
@@ -138,7 +142,7 @@ export default function Hero({ isReady }: HeroProps) {
             <span className="absolute h-full w-full rounded-full border border-signal-pulse/65" />
             <span className="h-1.5 w-1.5 rounded-full bg-signal-pulse" />
           </span>
-          <span>{coords}</span>
+          <span ref={coordsRef}>-6.9175° S // 107.6191° E</span>
         </span>
         <span className="hidden items-center gap-2 md:inline-flex">
           <span aria-hidden="true" className="h-1.5 w-1.5 bg-signal-pulse" />
@@ -163,8 +167,9 @@ export default function Hero({ isReady }: HeroProps) {
         >
           <img
             ref={photoImgRef}
-            src={`${import.meta.env.BASE_URL}assets/foto/gsp-2.jpg`}
+            src={`${import.meta.env.BASE_URL}assets/foto/gsp-2.webp`}
             alt="Ridho Alif Utama seated on industrial steel stairs"
+            loading="eager"
             fetchPriority="high"
             decoding="async"
             className="h-[114%] w-full object-cover object-[50%_56%] will-change-transform"
@@ -186,8 +191,10 @@ export default function Hero({ isReady }: HeroProps) {
             className="relative aspect-[4/5] w-full overflow-hidden border border-canvas/25 bg-monolith"
           >
             <img
-              src={`${import.meta.env.BASE_URL}assets/foto/gsp-3.jpg`}
+              src={`${import.meta.env.BASE_URL}assets/foto/gsp-3.webp`}
               alt=""
+              loading="eager"
+              fetchPriority="high"
               decoding="async"
               className="h-full w-full object-cover object-[45%_35%] grayscale contrast-125"
             />
@@ -203,7 +210,7 @@ export default function Hero({ isReady }: HeroProps) {
           <span className="relative z-30 block overflow-hidden">
             <span
               ref={lineTopRef}
-              className="block whitespace-nowrap pl-[1.2vw] drop-shadow-[0_6px_24px_rgba(14,14,14,0.65)] will-change-transform"
+              className="block whitespace-nowrap pl-[1.2vw] [text-shadow:0_6px_24px_rgba(14,14,14,0.65)]"
             >
               <span className="hero-line-inner block text-[15.2vw] md:text-[13vw]">RIDHO ALIF</span>
             </span>
@@ -212,7 +219,7 @@ export default function Hero({ isReady }: HeroProps) {
           {/* Line 2 — IN FRONT of the photo, cutting across it */}
           <span
             ref={lineBottomRef}
-            className="relative z-30 flex items-end justify-between gap-[2vw] pb-[3.8vw] pr-[1.2vw] will-change-transform md:pb-[3.6vw]"
+            className="relative z-30 flex items-end justify-between gap-[2vw] pb-[3.8vw] pr-[1.2vw] md:pb-[3.6vw]"
           >
             <span className="mb-[1.6vw] block overflow-hidden pl-[3vw]">
               <span className="hero-line-inner block font-sans text-[3.6vw] font-extrabold leading-[0.92] tracking-[-0.035em] md:text-[2.15vw]">

@@ -326,27 +326,27 @@ export default function About() {
                 <div
                   ref={seriousLayerRef}
                   style={{ zIndex: 10, clipPath: 'inset(0% 0% 0% 0%)' }}
-                  className="absolute inset-0 h-full w-full bg-monolith will-change-transform"
+                  className="absolute inset-0 h-full w-full bg-monolith"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/foto/foto-profil-2.png`}
+                    src={`${import.meta.env.BASE_URL}assets/foto/foto-profil-2.webp`}
                     alt="Ridho Alif Utama — Serious"
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover object-top will-change-transform"
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
                 <div
                   ref={offdutyLayerRef}
                   style={{ zIndex: 20, clipPath: 'inset(0% 0% 0% 0%)' }}
-                  className="absolute inset-0 h-full w-full bg-monolith will-change-transform"
+                  className="absolute inset-0 h-full w-full bg-monolith"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/foto/avatar-gw.png`}
+                    src={`${import.meta.env.BASE_URL}assets/foto/avatar-gw.webp`}
                     alt="Ridho Alif Utama — Off-Duty"
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover object-center will-change-transform"
+                    className="h-full w-full object-cover object-center"
                   />
                 </div>
                 <span className="absolute bottom-3 left-[3vw] z-30 font-mono text-[10px] font-bold uppercase tracking-telemetry text-canvas mix-blend-difference">
@@ -369,7 +369,7 @@ export default function About() {
                       className="pointer-events-none absolute -right-3 -top-2.5 z-10 h-3 w-11 rotate-[14deg] bg-signal-pulse shadow-[2px_2px_0_0_#0E0E0E]"
                     />
                     <img
-                      src={`${import.meta.env.BASE_URL}assets/foto/anime-gw.png`}
+                      src={`${import.meta.env.BASE_URL}assets/foto/anime-gw.webp`}
                       alt=""
                       loading="lazy"
                       decoding="async"

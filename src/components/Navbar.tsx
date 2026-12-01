@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface NavbarProps {
   onNavigate: (targetId: string) => void;
@@ -11,24 +11,27 @@ const NAV_ITEMS = [
   { index: '04', label: 'CONTACT', href: '#contact' },
 ];
 
+const bdgFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Jakarta',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: false,
+});
+
 function formatBandungClock(date: Date): string {
-  const formatter = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Jakarta',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
-  return `BDG // ${formatter.format(date)} GMT+7`;
+  return `BDG // ${bdgFormatter.format(date)} GMT+7`;
 }
 
 export default function Navbar({ onNavigate }: NavbarProps) {
-  const [clockText, setClockText] = useState<string>(() => formatBandungClock(new Date()));
+  const clockRef = useRef<HTMLSpanElement>(null);
   const [activeHref, setActiveHref] = useState<string>('');
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setClockText(formatBandungClock(new Date()));
+      if (clockRef.current) {
+        clockRef.current.textContent = formatBandungClock(new Date());
+      }
     }, 1000);
     return () => window.clearInterval(timer);
   }, []);
@@ -36,13 +39,11 @@ export default function Navbar({ onNavigate }: NavbarProps) {
   useEffect(() => {
     let raf = 0;
 
-    const updateActiveSection = () => {
-      raf = 0;
+    const computeNextActive = (): string => {
       const vh = window.innerHeight;
       const curtain = document.getElementById('curtain');
       if (curtain && curtain.getBoundingClientRect().bottom <= vh * 0.65) {
-        setActiveHref('#contact');
-        return;
+        return '#contact';
       }
 
       const ordered = ['#receipts', '#about', '#work'];
@@ -51,12 +52,17 @@ export default function Navbar({ onNavigate }: NavbarProps) {
         if (!el) continue;
         const rect = el.getBoundingClientRect();
         if (rect.top <= vh * 0.42 && rect.bottom > 96) {
-          setActiveHref(id);
-          return;
+          return id;
         }
       }
 
-      setActiveHref('');
+      return '';
+    };
+
+    const updateActiveSection = () => {
+      raf = 0;
+      const next = computeNextActive();
+      setActiveHref((prev) => (prev === next ? prev : next));
     };
 
     const onScrollOrResize = () => {
@@ -87,7 +93,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-monolith-border bg-monolith-deep/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 w-full border-b border-monolith-border bg-monolith-deep/95">
       <div className="mx-auto flex h-14 max-w-[1600px] items-stretch justify-between px-5 md:px-10">
         {/* Left Telemetry Cluster */}
         <div className="flex items-stretch">
@@ -105,8 +111,11 @@ export default function Navbar({ onNavigate }: NavbarProps) {
           </a>
 
           <div className="hidden items-center border-r border-monolith-border px-5 lg:flex">
-            <span className="tabular-telemetry font-mono text-[11px] font-medium uppercase tracking-telemetry text-canvas/75">
-              {clockText}
+            <span
+              ref={clockRef}
+              className="tabular-telemetry font-mono text-[11px] font-medium uppercase tracking-telemetry text-canvas/75"
+            >
+              {formatBandungClock(new Date())}
             </span>
           </div>
 

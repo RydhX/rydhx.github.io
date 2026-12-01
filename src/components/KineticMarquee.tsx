@@ -51,13 +51,7 @@ export default function KineticMarquee() {
     const ro = new ResizeObserver(measure);
     ro.observe(track);
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting;
-      },
-      { rootMargin: '120px 0px' }
-    );
-    io.observe(section);
+    let tickerAttached = false;
 
     const tick = (_time: number, deltaMs: number) => {
       if (!inView || !copyWidth) return;
@@ -89,10 +83,27 @@ export default function KineticMarquee() {
       }
     };
 
-    gsap.ticker.add(tick);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        track.style.willChange = inView ? 'transform' : 'auto';
+        if (inView && !tickerAttached) {
+          gsap.ticker.add(tick);
+          tickerAttached = true;
+        } else if (!inView && tickerAttached) {
+          gsap.ticker.remove(tick);
+          tickerAttached = false;
+        }
+      },
+      { rootMargin: '120px 0px' }
+    );
+    io.observe(section);
 
     return () => {
-      gsap.ticker.remove(tick);
+      if (tickerAttached) {
+        gsap.ticker.remove(tick);
+      }
+      track.style.willChange = 'auto';
       ro.disconnect();
       io.disconnect();
     };
@@ -117,7 +128,7 @@ export default function KineticMarquee() {
         <div className="overflow-hidden py-[0.9vw]">
           <div
             ref={trackRef}
-            className="flex w-max origin-center font-sans text-[17vw] font-extrabold uppercase leading-[0.8] tracking-[-0.06em] will-change-transform md:text-[10.5vw] lg:text-[8.6vw]"
+            className="flex w-max origin-center font-sans text-[17vw] font-extrabold uppercase leading-[0.8] tracking-[-0.06em] md:text-[10.5vw] lg:text-[8.6vw]"
           >
             {Array.from({ length: COPIES }).map((_, i) => (
               <MarqueeCopy key={i} ariaHidden={i > 0 ? true : undefined} />

@@ -110,7 +110,13 @@ export default function SpatialPathOverlay({ isReady }: SpatialPathOverlayProps)
     let total = 1;
     let W = 0;
     let H = 0;
+    let vh = window.innerHeight;
     let waypoints: Waypoint[] = [];
+    let lastDashoffset = '';
+    let lastHeadTransform = '';
+    let lastHeadOpacity = '';
+    let lastFlip: boolean | null = null;
+    let lastLabelText = '';
 
     const svgNS = 'http://www.w3.org/2000/svg';
 
@@ -144,7 +150,6 @@ export default function SpatialPathOverlay({ isReady }: SpatialPathOverlayProps)
 
     const render = () => {
       if (!samples.length) return;
-      const vh = window.innerHeight;
       const p = state.progress;
       const intro = introRef.current.value;
       // Drawing head tracks a line that slides from 42% → 100% of the viewport
@@ -152,18 +157,38 @@ export default function SpatialPathOverlay({ isReady }: SpatialPathOverlayProps)
       const targetY = (scrollY + vh * (0.42 + 0.58 * p)) * intro;
       const drawn = reduced ? total : lengthAtY(targetY);
 
-      path.style.strokeDashoffset = `${(total - drawn).toFixed(2)}`;
+      const nextDashoffset = `${(total - drawn).toFixed(1)}`;
+      if (nextDashoffset !== lastDashoffset) {
+        path.style.strokeDashoffset = nextDashoffset;
+        lastDashoffset = nextDashoffset;
+      }
 
       const pt = pointAtLen(drawn);
-      head.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
-      head.style.opacity = drawn > 2 && drawn < total - 2 ? '1' : '0';
+      const nextTransform = `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`;
+      if (nextTransform !== lastHeadTransform) {
+        head.setAttribute('transform', nextTransform);
+        lastHeadTransform = nextTransform;
+      }
+
+      const nextOpacity = drawn > 2 && drawn < total - 2 ? '1' : '0';
+      if (nextOpacity !== lastHeadOpacity) {
+        head.style.opacity = nextOpacity;
+        lastHeadOpacity = nextOpacity;
+      }
 
       const flipLabel = pt.x > W - 190;
-      headLabel.setAttribute('x', flipLabel ? '-12' : '12');
-      headLabel.setAttribute('text-anchor', flipLabel ? 'end' : 'start');
+      if (flipLabel !== lastFlip) {
+        headLabel.setAttribute('x', flipLabel ? '-12' : '12');
+        headLabel.setAttribute('text-anchor', flipLabel ? 'end' : 'start');
+        lastFlip = flipLabel;
+      }
       const lat = (BASE_LAT + (pt.y / Math.max(H, 1)) * 0.0412).toFixed(4);
       const lng = (BASE_LNG + (pt.x / Math.max(W, 1)) * 0.0186).toFixed(4);
-      headLabel.textContent = `-${lat}° S // ${lng}° E`;
+      const nextLabel = `-${lat}° S // ${lng}° E`;
+      if (nextLabel !== lastLabelText) {
+        headLabel.textContent = nextLabel;
+        lastLabelText = nextLabel;
+      }
 
       for (const wp of waypoints) {
         const active = drawn >= wp.len;
@@ -178,7 +203,13 @@ export default function SpatialPathOverlay({ isReady }: SpatialPathOverlayProps)
       const mainEl = root.querySelector('main');
       W = root.clientWidth;
       H = mainEl ? mainEl.offsetHeight : root.offsetHeight;
+      vh = window.innerHeight;
       if (!W || !H) return;
+      lastDashoffset = '';
+      lastHeadTransform = '';
+      lastHeadOpacity = '';
+      lastFlip = null;
+      lastLabelText = '';
 
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       svg.setAttribute('width', `${W}`);
@@ -284,12 +315,14 @@ export default function SpatialPathOverlay({ isReady }: SpatialPathOverlayProps)
     <svg
       ref={svgRef}
       aria-hidden="true"
+      shapeRendering="optimizeSpeed"
       className="spatial-path pointer-events-none absolute left-0 top-0 z-[2] overflow-hidden"
       fill="none"
     >
       {/* Flight plan (ghost route) */}
       <path
         ref={ghostRef}
+        shapeRendering="optimizeSpeed"
         stroke="rgba(244,244,242,0.07)"
         strokeWidth="1"
         strokeDasharray="2 7"
@@ -297,6 +330,7 @@ export default function SpatialPathOverlay({ isReady }: SpatialPathOverlayProps)
       {/* Flown track (scroll-drawn) */}
       <path
         ref={pathRef}
+        shapeRendering="optimizeSpeed"
         stroke="#B8F200"
         strokeWidth="1.5"
         strokeLinecap="square"

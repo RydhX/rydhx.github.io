@@ -26,7 +26,7 @@ const DROPS: DropItem[] = [
     title: 'AETHER 3D FLOOD ENGINE',
     category: 'WEBGL / SIMULATION',
     caption: 'Real-time watershed runoff rendered at sixty frames.',
-    image: `${import.meta.env.BASE_URL}assets/foto/pantai-1.jpg`,
+    image: `${import.meta.env.BASE_URL}assets/foto/pantai-1.webp`,
     imageFocus: 'object-[50%_55%]',
     variant: 'flood',
     shape: 'cinema',
@@ -37,7 +37,7 @@ const DROPS: DropItem[] = [
     title: 'INTIVA SPATIAL OS',
     category: 'ENTERPRISE WEBGIS',
     caption: 'Million-polygon parcel intelligence built for field command.',
-    image: `${import.meta.env.BASE_URL}assets/foto/gsp-2.jpg`,
+    image: `${import.meta.env.BASE_URL}assets/foto/gsp-2.webp`,
     imageFocus: 'object-[50%_62%]',
     variant: 'webgis',
     shape: 'portrait',
@@ -48,7 +48,7 @@ const DROPS: DropItem[] = [
     title: 'RETAIL SITE MCDA',
     category: 'SPATIAL ANALYTICS',
     caption: 'Multi-criteria gravity scoring for retail site selection.',
-    image: `${import.meta.env.BASE_URL}assets/foto/fotoku-1.jpg`,
+    image: `${import.meta.env.BASE_URL}assets/foto/fotoku-1.webp`,
     imageFocus: 'object-[50%_42%]',
     variant: 'mcda',
     shape: 'square',
@@ -59,7 +59,7 @@ const DROPS: DropItem[] = [
     title: 'URBAN TELEMETRY',
     category: 'VISUAL DIRECTION',
     caption: 'Brutalist cartography system translating live city pulse.',
-    image: `${import.meta.env.BASE_URL}assets/foto/gsp-1.jpg`,
+    image: `${import.meta.env.BASE_URL}assets/foto/gsp-1.webp`,
     imageFocus: 'object-center',
     variant: 'urban',
     shape: 'wide',
@@ -144,14 +144,14 @@ function DropPlate({ drop, isDefaultActive }: { drop: DropItem; isDefaultActive?
         {/* Oversized ghost index — slower horizontal parallax */}
         <span
           aria-hidden="true"
-          className={`drop-index pointer-events-none absolute z-0 select-none font-sans text-[34vw] font-extrabold leading-[0.8] tracking-[-0.07em] text-canvas opacity-[0.06] will-change-transform lg:text-[24vw] ${INDEX_POS[drop.align]}`}
+          className={`drop-index pointer-events-none absolute z-0 select-none font-sans text-[34vw] font-extrabold leading-[0.8] tracking-[-0.07em] text-canvas opacity-[0.06] lg:text-[24vw] ${INDEX_POS[drop.align]}`}
         >
           {drop.index}
         </span>
 
         {/* Masked editorial plate */}
         <div className={`drop-frame relative z-10 w-full overflow-hidden bg-monolith-deep ${shape.frame}`}>
-          <div className="drop-img-wrap absolute inset-y-0 -left-[7%] w-[114%] will-change-transform">
+          <div className="drop-img-wrap absolute inset-y-0 -left-[7%] w-[114%]">
             <img
               src={drop.image}
               alt={drop.title}
@@ -337,7 +337,7 @@ export default function SelectedWorks() {
         <div className="relative min-h-0 flex-1 pt-12 lg:pt-0">
           <div
             ref={trackRef}
-            className="flex flex-col gap-[22vw] px-[5vw] pb-24 will-change-transform lg:h-full lg:w-max lg:flex-row lg:items-stretch lg:gap-[7vw] lg:px-[3vw] lg:pb-0"
+            className="flex flex-col gap-[22vw] px-[5vw] pb-24 lg:h-full lg:w-max lg:flex-row lg:items-stretch lg:gap-[7vw] lg:px-[3vw] lg:pb-0"
           >
             {/* Intro slab */}
             <div className="relative flex shrink-0 flex-col justify-between lg:h-full lg:w-[36vw] lg:py-[5svh]">

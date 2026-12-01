@@ -57,11 +57,11 @@ export default function Footer() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <img
           ref={bgImgRef}
-          src={`${import.meta.env.BASE_URL}assets/foto/pantai-1.jpg`}
+          src={`${import.meta.env.BASE_URL}assets/foto/pantai-1.webp`}
           alt=""
           loading="lazy"
           decoding="async"
-          className="h-[114%] w-full object-cover object-[50%_54%] opacity-[0.56] contrast-[1.18] saturate-[0.9] will-change-transform"
+          className="h-[114%] w-full object-cover object-[50%_54%] opacity-[0.56] contrast-[1.18] saturate-[0.9]"
         />
         {/* Lifted Sculpted Vignette — Preserves Moody Ocean Horizon */}
         <div className="absolute inset-0 bg-gradient-to-b from-monolith-deep/45 via-monolith-deep/10 to-monolith-deep/68" />
@@ -70,7 +70,7 @@ export default function Footer() {
       {/* Full-Bleed Curtain Reveal Stage */}
       <div
         ref={fgRef}
-        className="relative z-10 flex h-full w-full flex-col justify-between will-change-transform"
+        className="relative z-10 flex h-full w-full flex-col justify-between"
       >
         {/* Top Callout + 4 Bare Swiss Links */}
         <div className="shrink-0">
@@ -131,6 +131,8 @@ export default function Footer() {
             <img
               src={`${import.meta.env.BASE_URL}assets/logo/logo-main-white-landscape.svg`}
               alt="DOCI"
+              loading="lazy"
+              decoding="async"
               className="block h-auto w-full select-none opacity-95"
             />
           </div>

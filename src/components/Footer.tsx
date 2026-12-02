@@ -12,7 +12,11 @@ const SOCIAL_LINKS = [
   { label: 'INSTAGRAM', href: 'https://www.instagram.com' },
 ];
 
-export default function Footer() {
+interface FooterProps {
+  onOpenCommission: () => void;
+}
+
+export default function Footer({ onOpenCommission }: FooterProps) {
   const footerRef = useRef<HTMLElement>(null);
   const bgImgRef = useRef<HTMLImageElement>(null);
   const fgRef = useRef<HTMLDivElement>(null);
@@ -84,9 +88,20 @@ export default function Footer() {
               </h2>
             </div>
 
-            <div className="hidden text-right font-mono text-[11px] font-bold uppercase tracking-telemetry text-canvas/75 md:block">
-              <div className="tabular-telemetry text-acid-volt">-6.9175° S // 107.6191° E</div>
-              <div className="mt-1">©26 DOCI — BANDUNG</div>
+            <div className="flex flex-col items-start gap-3 md:items-end">
+              <div className="hidden text-right font-mono text-[11px] font-bold uppercase tracking-telemetry text-canvas/75 md:block">
+                <div className="tabular-telemetry text-acid-volt">-6.9175° S // 107.6191° E</div>
+                <div className="mt-1">©26 DOCI — BANDUNG</div>
+              </div>
+
+              <button
+                type="button"
+                onClick={onOpenCommission}
+                className="inline-flex h-11 items-center gap-2.5 border border-acid-volt bg-acid-volt px-5 font-mono text-[11px] font-bold uppercase tracking-telemetry text-monolith-deep outline-none transition-colors duration-150 hover:border-signal-pulse hover:bg-signal-pulse hover:text-canvas focus-visible:ring-2 focus-visible:ring-canvas md:h-12 md:px-6"
+              >
+                <span aria-hidden="true" className="h-1.5 w-1.5 bg-signal-pulse" />
+                <span>COMMISSION BRIEF ↗</span>
+              </button>
             </div>
           </div>
 

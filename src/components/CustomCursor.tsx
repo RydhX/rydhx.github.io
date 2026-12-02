@@ -42,7 +42,7 @@ export default function CustomCursor() {
         return;
       }
 
-      const interactive = target.closest('a, button');
+      const interactive = target.closest('a, button, input, textarea');
       setLabel('');
       setIsPointerHover(Boolean(interactive));
     };

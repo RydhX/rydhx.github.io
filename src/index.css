@@ -59,6 +59,9 @@ html.lenis body {
   body.custom-cursor-ready,
   body.custom-cursor-ready a,
   body.custom-cursor-ready button,
+  body.custom-cursor-ready input,
+  body.custom-cursor-ready textarea,
+  body.custom-cursor-ready label,
   body.custom-cursor-ready [data-cursor],
   body.custom-cursor-ready [data-mecha-stage],
   body.custom-cursor-ready [data-mecha-stage] canvas {

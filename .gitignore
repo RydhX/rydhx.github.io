@@ -6,7 +6,9 @@ dist/
 dist-ssr/
 
 # Local env files
+.env
 *.local
+!.env.example
 
 # OS files
 .DS_Store

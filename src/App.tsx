@@ -13,11 +13,13 @@ import About from './components/About';
 import TrackRecord from './components/TrackRecord';
 import Footer from './components/Footer';
 import SpatialPathOverlay from './components/SpatialPathOverlay';
+import CommissionDrawer from './components/CommissionDrawer';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [isReady, setIsReady] = useState(false);
+  const [isCommissionOpen, setIsCommissionOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -60,6 +62,32 @@ export default function App() {
     });
   }, []);
 
+  // Pause Lenis smooth scroll while the Commission Drawer is open so internal scrolling is native
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!isReady) return;
+
+    if (isCommissionOpen) {
+      lenis?.stop();
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+      lenis?.start();
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isCommissionOpen, isReady]);
+
+  const handleOpenCommission = useCallback(() => {
+    setIsCommissionOpen(true);
+  }, []);
+
+  const handleCloseCommission = useCallback(() => {
+    setIsCommissionOpen(false);
+  }, []);
+
   const handleNavigate = useCallback((targetId: string) => {
     const lenis = lenisRef.current;
     if (!lenis) {
@@ -98,7 +126,14 @@ export default function App() {
       <Preloader onComplete={handlePreloaderComplete} />
 
       {/* Fixed Minimalist Mecha-HUD Topbar (hidden in Hero, shutter-reveals on Page 2) */}
-      <Navbar onNavigate={handleNavigate} isReady={isReady} />
+      <Navbar
+        onNavigate={handleNavigate}
+        onOpenCommission={handleOpenCommission}
+        isReady={isReady}
+      />
+
+      {/* Tactical Slide-Over Design Commission & Brief Drawer */}
+      <CommissionDrawer isOpen={isCommissionOpen} onClose={handleCloseCommission} />
 
       {/* CURTAIN — solid z-10 sheet that physically slides up to uncover the Footer */}
       <div
@@ -121,7 +156,7 @@ export default function App() {
       </div>
 
       {/* Sticky bottom-0 z-0 Footer, uncovered by the curtain */}
-      <Footer />
+      <Footer onOpenCommission={handleOpenCommission} />
     </div>
   );
 }

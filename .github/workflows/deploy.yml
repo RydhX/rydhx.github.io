@@ -35,6 +35,8 @@ jobs:
         run: npm ci
 
       - name: Build
+        env:
+          VITE_COMMISSION_API_URL: ${{ vars.VITE_COMMISSION_API_URL || secrets.VITE_COMMISSION_API_URL }}
         run: npm run build
 
       - name: Upload artifact

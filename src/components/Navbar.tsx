@@ -7,6 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface NavbarProps {
   onNavigate: (targetId: string) => void;
+  onOpenCommission: () => void;
   isReady: boolean;
 }
 
@@ -17,7 +18,7 @@ const NAV_ITEMS = [
   { index: '04', label: 'CONTACT', href: '#contact' },
 ];
 
-export default function Navbar({ onNavigate, isReady }: NavbarProps) {
+export default function Navbar({ onNavigate, onOpenCommission, isReady }: NavbarProps) {
   const headerRef = useRef<HTMLElement>(null);
   const topScanRef = useRef<HTMLSpanElement>(null);
   const bottomScanRef = useRef<HTMLSpanElement>(null);
@@ -301,10 +302,18 @@ export default function Navbar({ onNavigate, isReady }: NavbarProps) {
           <a
             href="#receipts"
             onClick={(e) => handleClick(e, '#receipts')}
-            className="flex items-center border-l border-monolith-border bg-acid-volt px-4 font-mono text-[11px] font-bold uppercase tracking-telemetry text-monolith-deep transition-colors duration-200 hover:bg-signal-pulse hover:text-canvas focus-visible:bg-signal-pulse focus-visible:text-canvas md:px-5"
+            className="flex items-center border-l border-monolith-border px-3.5 font-mono text-[11px] font-bold uppercase tracking-telemetry text-canvas/85 transition-colors duration-150 hover:bg-monolith hover:text-acid-volt focus-visible:text-acid-volt md:px-4"
           >
             CV ↗
           </a>
+
+          <button
+            type="button"
+            onClick={onOpenCommission}
+            className="flex items-center gap-1.5 border-l border-monolith-border bg-acid-volt px-3.5 font-mono text-[11px] font-bold uppercase tracking-telemetry text-monolith-deep outline-none transition-colors duration-200 hover:bg-signal-pulse hover:text-canvas focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-canvas md:px-5"
+          >
+            <span>ORDER ↗</span>
+          </button>
         </div>
       </div>
 

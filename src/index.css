@@ -191,3 +191,204 @@ html.lenis body {
     transition: opacity 0.2s linear;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Pilot Comms HUD — pure-CSS CRT scanlines & GPU-only 60fps motion    */
+/* ------------------------------------------------------------------ */
+.hud-crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(14, 14, 14, 0) 0px,
+    rgba(14, 14, 14, 0) 2px,
+    rgba(14, 14, 14, 0.34) 2px,
+    rgba(14, 14, 14, 0.34) 3px
+  );
+}
+
+@keyframes hudLivePulse {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  86% {
+    opacity: 0.22;
+  }
+  87%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes hudCursorBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes hudWaveActiveA {
+  0%,
+  100% {
+    transform: scaleY(0.24);
+  }
+  35% {
+    transform: scaleY(0.95);
+  }
+  70% {
+    transform: scaleY(0.42);
+  }
+}
+
+@keyframes hudWaveActiveB {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  25% {
+    transform: scaleY(0.58);
+  }
+  60% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes hudWaveActiveC {
+  0%,
+  100% {
+    transform: scaleY(0.2);
+  }
+  45% {
+    transform: scaleY(0.84);
+  }
+  80% {
+    transform: scaleY(0.36);
+  }
+}
+
+@keyframes hudWaveIdle {
+  0%,
+  100% {
+    transform: scaleY(0.16);
+  }
+  50% {
+    transform: scaleY(0.32);
+  }
+}
+
+@keyframes hudFeedSnap {
+  0% {
+    opacity: 0.38;
+    transform: translate3d(0, 1.5px, 0);
+  }
+  55% {
+    opacity: 0.85;
+    transform: translate3d(0, -0.5px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hudScanSweep {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(0, -10%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 110%, 0);
+  }
+}
+
+@keyframes hudSignalFlash {
+  0% {
+    border-color: #ff1675;
+  }
+  35% {
+    border-color: rgba(244, 244, 242, 0.25);
+  }
+  65% {
+    border-color: #ff1675;
+  }
+  100% {
+    border-color: rgba(244, 244, 242, 0.16);
+  }
+}
+
+.hud-live-dot {
+  animation: hudLivePulse 1.35s steps(1, end) infinite;
+}
+
+.hud-cursor {
+  animation: hudCursorBlink 0.9s steps(1, end) infinite;
+}
+
+.hud-wave-bar {
+  transform-origin: center;
+  will-change: transform;
+  animation: hudWaveIdle 1.65s ease-in-out infinite;
+}
+
+.hud-wave[data-speaking='1'] .hud-wave-bar:nth-child(1) {
+  animation: hudWaveActiveA 0.31s ease-in-out infinite;
+}
+.hud-wave[data-speaking='1'] .hud-wave-bar:nth-child(2) {
+  animation: hudWaveActiveB 0.25s ease-in-out -0.08s infinite;
+}
+.hud-wave[data-speaking='1'] .hud-wave-bar:nth-child(3) {
+  animation: hudWaveActiveC 0.36s ease-in-out -0.14s infinite;
+}
+.hud-wave[data-speaking='1'] .hud-wave-bar:nth-child(4) {
+  animation: hudWaveActiveB 0.23s ease-in-out -0.04s infinite;
+}
+.hud-wave[data-speaking='1'] .hud-wave-bar:nth-child(5) {
+  animation: hudWaveActiveA 0.34s ease-in-out -0.19s infinite;
+}
+.hud-wave[data-speaking='1'] .hud-wave-bar:nth-child(6) {
+  animation: hudWaveActiveC 0.27s ease-in-out -0.11s infinite;
+}
+.hud-wave[data-speaking='1'] .hud-wave-bar:nth-child(7) {
+  animation: hudWaveActiveA 0.33s ease-in-out -0.06s infinite;
+}
+
+.hud-wave[data-speaking='0'] .hud-wave-bar:nth-child(2),
+.hud-wave[data-speaking='0'] .hud-wave-bar:nth-child(6) {
+  animation-delay: -0.35s;
+}
+.hud-wave[data-speaking='0'] .hud-wave-bar:nth-child(3),
+.hud-wave[data-speaking='0'] .hud-wave-bar:nth-child(5) {
+  animation-delay: -0.7s;
+}
+.hud-wave[data-speaking='0'] .hud-wave-bar:nth-child(4) {
+  animation-delay: -1.05s;
+}
+
+.hud-feed-snap {
+  animation: hudFeedSnap 130ms steps(2, end) both;
+}
+
+.hud-scan-sweep {
+  animation: hudScanSweep 160ms linear both;
+}
+
+.hud-border-flash {
+  animation: hudSignalFlash 460ms steps(1, end) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-live-dot,
+  .hud-wave-bar,
+  .hud-feed-snap,
+  .hud-scan-sweep {
+    animation: none !important;
+  }
+  .hud-wave-bar {
+    transform: scaleY(0.45);
+  }
+}

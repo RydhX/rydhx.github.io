@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { mountMechaHero, type MechaHeroController } from '../lib/mechaHero';
+import PilotCommsHud from './PilotCommsHud';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,6 +22,8 @@ export default function Hero({ isReady }: HeroProps) {
   const mechaContainerRef = useRef<HTMLDivElement>(null);
   const mechaRef = useRef<MechaHeroController | null>(null);
   const explodeProgressRef = useRef(0);
+  const hudExplodedRef = useRef(false);
+  const [isHudExploded, setIsHudExploded] = useState(false);
   const lineTopRef = useRef<HTMLSpanElement>(null);
   const lineBottomRef = useRef<HTMLSpanElement>(null);
   const coordsRef = useRef<HTMLSpanElement>(null);
@@ -141,6 +144,11 @@ export default function Hero({ isReady }: HeroProps) {
           if (armorTelemetryRef.current) {
             const pct = String(Math.round(proxy.explode * 100)).padStart(3, '0');
             armorTelemetryRef.current.textContent = `SEP // ${pct}%`;
+          }
+          const nextExploded = proxy.explode >= 0.2;
+          if (nextExploded !== hudExplodedRef.current) {
+            hudExplodedRef.current = nextExploded;
+            setIsHudExploded(nextExploded);
           }
         },
       });
@@ -290,7 +298,7 @@ export default function Hero({ isReady }: HeroProps) {
           aria-hidden="true"
           className="hero-fade pointer-events-none absolute left-[0.8vw] top-1/2 z-30 hidden -translate-y-1/2 select-none lg:flex"
         >
-          <span className="-rotate-90 whitespace-nowrap font-mono text-[9px] font-medium uppercase tracking-telemetry text-canvas/35">
+          <span className=" rotate-180 whitespace-nowrap font-mono text-[9px] font-medium uppercase tracking-telemetry text-canvas/35 [writing-mode:vertical-rl]">
             HANGAR // SEC-01
           </span>
         </div>
@@ -308,7 +316,7 @@ export default function Hero({ isReady }: HeroProps) {
         </div>
 
         {/* Non-interactive Foreground Framing Overlay (pointer-events-none lets OrbitControls drag anywhere) */}
-        <div className="pointer-events-none relative z-30 flex h-full w-full select-none flex-col justify-between pt-[5.75rem] md:pt-14">
+        <div className="pointer-events-none relative z-30 flex h-full w-full select-none flex-col pt-[5.75rem] md:pt-14">
           {/* Top Edge-to-Edge Bay Telemetry Rail */}
           <div>
             <div className="hero-fade flex items-center justify-between border-b border-monolith-border bg-monolith-deep/45 px-[3vw] py-2.5 font-mono text-[10px] font-medium uppercase tracking-telemetry text-canvas/60 md:py-3 md:text-[11px]">
@@ -339,15 +347,20 @@ export default function Hero({ isReady }: HeroProps) {
             </div>
 
             {/* Editorial Kicker — floating top-left on the open studio field */}
-            <p className="hero-fade mt-[3svh] max-w-[15ch] pl-[3vw] font-serif text-[clamp(1.3rem,2.15vw,2.35rem)] italic leading-[1.05] text-canvas/90 md:mt-[3.8svh]">
+            <p className="hero-fade mt-2.5 max-w-[15ch] pl-[3vw] font-serif text-[clamp(1.25rem,2.15vw,2.35rem)] italic leading-[1.05] text-canvas/90 md:mt-[3.8svh]">
               Raw coordinates.
               <br />
               Visual firepower.
             </p>
           </div>
 
+          {/* Anime/Mecha Pilot Comms HUD — compact top-left strip on mobile, left-middle negative space on desktop */}
+          <div className="hero-fade pointer-events-none mt-2.5 px-[3vw] md:my-auto md:pr-0">
+            <PilotCommsHud isExploded={isHudExploded} isReady={isReady} />
+          </div>
+
           {/* Monumental Display Name — 100% legible framing the floating 3D mecha */}
-          <div className="pb-[6.25rem] md:pb-[4.25rem]">
+          <div className="mt-auto pb-[6.25rem] md:mt-0 md:pb-[4.25rem]">
             <h1 className="font-sans font-extrabold uppercase leading-[0.84] tracking-[-0.06em] text-canvas">
               <span className="block overflow-hidden">
                 <span

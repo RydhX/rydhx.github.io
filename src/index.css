@@ -59,9 +59,21 @@ html.lenis body {
   body.custom-cursor-ready,
   body.custom-cursor-ready a,
   body.custom-cursor-ready button,
-  body.custom-cursor-ready [data-cursor] {
-    cursor: none;
+  body.custom-cursor-ready [data-cursor],
+  body.custom-cursor-ready [data-mecha-stage],
+  body.custom-cursor-ready [data-mecha-stage] canvas {
+    cursor: none !important;
   }
+}
+
+.mecha-hangar-chamber {
+  background-color: #0e0e0e;
+  background-image:
+    radial-gradient(ellipse 46% 14% at 50% 74%, rgba(236, 242, 250, 0.055) 0%, rgba(184, 242, 0, 0.024) 48%, transparent 80%),
+    radial-gradient(ellipse 54% 62% at 50% 24%, rgba(226, 236, 248, 0.05) 0%, rgba(20, 20, 20, 0.25) 62%, transparent 100%),
+    linear-gradient(180deg, #0e0e0e 0%, #141414 32%, #131313 68%, #0e0e0e 100%),
+    linear-gradient(90deg, #0e0e0e 0%, #141414 18%, #161616 50%, #141414 82%, #0e0e0e 100%);
+  background-blend-mode: screen, normal, normal, normal;
 }
 
 .tabular-telemetry {

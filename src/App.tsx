@@ -79,7 +79,8 @@ export default function App() {
       return;
     }
 
-    lenis.scrollTo(targetId, { offset: -56, duration: 1.15 });
+    const navOffset = window.innerWidth < 768 ? -92 : -56;
+    lenis.scrollTo(targetId, { offset: navOffset, duration: 1.15 });
   }, []);
 
   return (
@@ -96,8 +97,8 @@ export default function App() {
       {/* Chande-Style Modular Preloader */}
       <Preloader onComplete={handlePreloaderComplete} />
 
-      {/* Sticky Modular Topbar */}
-      <Navbar onNavigate={handleNavigate} />
+      {/* Fixed Minimalist Mecha-HUD Topbar (hidden in Hero, shutter-reveals on Page 2) */}
+      <Navbar onNavigate={handleNavigate} isReady={isReady} />
 
       {/* CURTAIN — solid z-10 sheet that physically slides up to uncover the Footer */}
       <div

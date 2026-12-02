@@ -179,10 +179,10 @@ export default function PilotCommsHud({ isExploded, isReady }: PilotCommsHudProp
   return (
     <aside
       aria-label={`Pilot transmission: ${srAnnouncement}`}
-      className={`pointer-events-none relative w-[min(94vw,344px)] select-none bg-[#0E0E0E]/90 md:w-[332px] ${
+      className={`pointer-events-none relative w-[min(94vw,364px)] select-none bg-[#0E0E0E]/92 backdrop-blur-[2px] md:w-[364px] ${
         isBorderFlashing
           ? 'hud-border-flash border border-signal-pulse'
-          : 'border border-[#F4F4F2]/[0.16]'
+          : 'border border-[#F4F4F2]/[0.18]'
       }`}
     >
       {/* Acid Volt (#B8F200) 1px Corner Crosshair Ticks */}
@@ -199,20 +199,27 @@ export default function PilotCommsHud({ isExploded, isReady }: PilotCommsHudProp
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-[3px] -right-px z-30 h-[8px] w-px bg-acid-volt/90" />
 
       {/* Desktop Top Telemetry Bar */}
-      <div className="hidden items-center justify-between border-b border-[#F4F4F2]/[0.14] px-2.5 py-1.5 font-mono text-[10px] font-medium uppercase leading-none tracking-telemetry md:flex">
+      <div className="hidden items-center justify-between border-b border-[#F4F4F2]/[0.14] px-3 py-1.5 font-mono text-[10px] font-medium uppercase leading-none tracking-telemetry md:flex">
         <span className="font-bold text-canvas/90">CH.01 // DOCI</span>
-        <span className="flex items-center gap-1.5">
-          <span aria-hidden="true" className="hud-live-dot h-[6px] w-[6px] shrink-0 bg-signal-pulse" />
-          <span className="font-bold text-signal-pulse">LIVE</span>
+        <span className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 border border-[#FF1675]/50 bg-[#FF1675]/[0.15] px-1.5 py-[2px]">
+            <span
+              aria-hidden="true"
+              className="hud-live-dot h-[7px] w-[7px] shrink-0 rounded-full bg-[#FF1675] shadow-[0_0_9px_#FF1675,0_0_3px_#FF85B8]"
+            />
+            <span className="font-extrabold tracking-[0.12em] text-[#FF1675] [text-shadow:0_0_10px_rgba(255,22,117,0.55)]">
+              LIVE
+            </span>
+          </span>
           <span aria-hidden="true" className="text-canvas/25">//</span>
-          <span className="tabular-telemetry text-canvas/75">140.85 MHz</span>
+          <span className="tabular-telemetry text-canvas/80">140.85 MHz</span>
         </span>
       </div>
 
-      {/* Split Body: Portrait Feed (Left) + Waveform & Typewriter Readout (Right) */}
+      {/* Split Body: Portrait Feed (Left) + 24px Waveform & Typewriter Readout (Right) */}
       <div className="flex items-stretch">
         {/* Left: Sharp 4:5 Stacked Dual-Expression Cockpit Portrait */}
-        <div className="relative h-[50px] w-[40px] shrink-0 overflow-hidden border-r border-[#F4F4F2]/[0.14] bg-[#141414] md:h-[125px] md:w-[100px]">
+        <div className="relative h-[78px] w-[62px] shrink-0 overflow-hidden border-r border-[#F4F4F2]/[0.14] bg-[#141414] md:h-[136px] md:w-[108px]">
           <div className={`relative h-full w-full ${isSnapping ? 'hud-feed-snap' : ''}`}>
             <img
               src={`${baseUrl}assets/foto/gundam-cockpit.webp`}
@@ -259,49 +266,56 @@ export default function PilotCommsHud({ isExploded, isReady }: PilotCommsHudProp
           </span>
         </div>
 
-        {/* Right: 7-Bar Voice Waveform + Monospace Typewriter Dialogue */}
-        <div className="flex min-w-0 flex-1 flex-col justify-between px-2.5 py-1.5 md:p-3">
-          {/* Top Sub-Row: Waveform + Mobile Inline Telemetry / Desktop TX Status */}
+        {/* Right: 7-Bar 24px Voice Waveform + Readable Monospace Typewriter Dialogue */}
+        <div className="flex min-w-0 flex-1 flex-col justify-between px-3 py-2 md:p-3">
+          {/* Top Sub-Row: 24px Waveform + Mobile High-Contrast LIVE Badge / Desktop TX Status */}
           <div className="flex items-center justify-between gap-2 md:border-b md:border-[#F4F4F2]/[0.1] md:pb-2">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[9px] font-bold uppercase leading-none tracking-telemetry text-canvas/85 md:hidden">
-                CH.01 // DOCI
+              <span className="font-mono text-[9px] font-bold uppercase leading-none tracking-telemetry text-canvas/90 md:hidden">
+                CH.01
               </span>
 
-              {/* 7-Bar GPU-Composited Voice Waveform */}
+              {/* 7-Bar GPU-Composited 24px (h-6) Voice Waveform */}
               <div
                 aria-hidden="true"
                 data-speaking={isSpeaking ? '1' : '0'}
-                className="hud-wave flex h-3 items-center gap-[3px] md:h-3.5"
+                className="hud-wave flex h-6 items-center gap-[3px]"
               >
                 {WAVE_BARS.map((barIdx) => (
                   <span
                     key={barIdx}
-                    className="hud-wave-bar h-full w-[2px] bg-acid-volt"
+                    className="hud-wave-bar h-full w-[2.5px] bg-acid-volt shadow-[0_0_6px_rgba(184,242,0,0.35)]"
                   />
                 ))}
               </div>
             </div>
 
-            {/* Mobile Compact Frequency + LIVE Dot */}
+            {/* Mobile High-Contrast LIVE Pill + Frequency */}
             <span className="flex items-center gap-1.5 font-mono text-[9px] font-medium uppercase leading-none tracking-telemetry md:hidden">
-              <span aria-hidden="true" className="hud-live-dot h-[6px] w-[6px] shrink-0 bg-signal-pulse" />
-              <span className="font-bold text-signal-pulse">LIVE</span>
-              <span className="hidden tabular-telemetry text-canvas/70 min-[360px]:inline">140.85 MHz</span>
+              <span className="inline-flex items-center gap-1 border border-[#FF1675]/50 bg-[#FF1675]/[0.15] px-1.5 py-[2px]">
+                <span
+                  aria-hidden="true"
+                  className="hud-live-dot h-[6px] w-[6px] shrink-0 rounded-full bg-[#FF1675] shadow-[0_0_8px_#FF1675]"
+                />
+                <span className="font-extrabold tracking-[0.12em] text-[#FF1675] [text-shadow:0_0_8px_rgba(255,22,117,0.55)]">
+                  LIVE
+                </span>
+              </span>
+              <span className="hidden tabular-telemetry text-canvas/75 min-[380px]:inline">140.85</span>
             </span>
 
             {/* Desktop Tactical Sub-Channel Tag */}
             <span
-              className={`hidden font-mono text-[9px] font-medium uppercase leading-none tracking-telemetry md:inline-block ${
-                isExploded ? 'text-signal-pulse' : 'text-acid-volt/75'
+              className={`hidden font-mono text-[9.5px] font-semibold uppercase leading-none tracking-telemetry md:inline-block ${
+                isExploded ? 'text-signal-pulse' : 'text-acid-volt/85'
               }`}
             >
               {isExploded ? 'SEP // LOCK-OFF' : isSpeaking ? 'VOICE // TX' : 'VOICE // STBY'}
             </span>
           </div>
 
-          {/* Bottom Typewriter Dialogue Readout (1-line on mobile, crisp wrapped block on desktop) */}
-          <p className="mt-1 overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[10px] font-normal leading-tight text-[#F4F4F2] md:mt-2 md:min-h-[3.9em] md:whitespace-normal md:text-[11.5px] md:leading-[1.38]">
+          {/* Bottom Typewriter Dialogue Readout (12px-13px crisp leading-snug) */}
+          <p className="mt-1.5 min-h-[2.75em] font-mono text-[12px] font-normal leading-snug text-[#F4F4F2] md:mt-2 md:min-h-[3.85em] md:text-[13px] md:leading-snug">
             <span ref={readoutRef} />
             <span
               aria-hidden="true"

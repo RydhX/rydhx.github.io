@@ -66,14 +66,11 @@ html.lenis body {
   }
 }
 
-.mecha-hangar-chamber {
-  background-color: #0e0e0e;
+.mecha-dusk-stage {
+  background-color: #0d0b1a;
   background-image:
-    radial-gradient(ellipse 46% 14% at 50% 74%, rgba(236, 242, 250, 0.055) 0%, rgba(184, 242, 0, 0.024) 48%, transparent 80%),
-    radial-gradient(ellipse 54% 62% at 50% 24%, rgba(226, 236, 248, 0.05) 0%, rgba(20, 20, 20, 0.25) 62%, transparent 100%),
-    linear-gradient(180deg, #0e0e0e 0%, #141414 32%, #131313 68%, #0e0e0e 100%),
-    linear-gradient(90deg, #0e0e0e 0%, #141414 18%, #161616 50%, #141414 82%, #0e0e0e 100%);
-  background-blend-mode: screen, normal, normal, normal;
+    radial-gradient(ellipse 68% 42% at 64% 62%, rgba(232, 93, 63, 0.24) 0%, rgba(58, 28, 61, 0.22) 52%, transparent 85%),
+    linear-gradient(180deg, #0d0b1a 0%, #24142d 46%, #3a1c3d 72%, #0e0e0e 100%);
 }
 
 .tabular-telemetry {
@@ -207,16 +204,19 @@ html.lenis body {
 
 @keyframes hudLivePulse {
   0%,
-  49% {
+  54% {
     opacity: 1;
+    transform: scale(1);
   }
-  50%,
-  86% {
-    opacity: 0.22;
+  55%,
+  88% {
+    opacity: 0.44;
+    transform: scale(0.88);
   }
-  87%,
+  89%,
   100% {
     opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -234,23 +234,23 @@ html.lenis body {
 @keyframes hudWaveActiveA {
   0%,
   100% {
-    transform: scaleY(0.24);
+    transform: scaleY(0.26);
   }
   35% {
-    transform: scaleY(0.95);
+    transform: scaleY(0.98);
   }
   70% {
-    transform: scaleY(0.42);
+    transform: scaleY(0.46);
   }
 }
 
 @keyframes hudWaveActiveB {
   0%,
   100% {
-    transform: scaleY(0.32);
+    transform: scaleY(0.34);
   }
   25% {
-    transform: scaleY(0.58);
+    transform: scaleY(0.64);
   }
   60% {
     transform: scaleY(1);
@@ -260,23 +260,23 @@ html.lenis body {
 @keyframes hudWaveActiveC {
   0%,
   100% {
-    transform: scaleY(0.2);
+    transform: scaleY(0.22);
   }
   45% {
-    transform: scaleY(0.84);
+    transform: scaleY(0.88);
   }
   80% {
-    transform: scaleY(0.36);
+    transform: scaleY(0.4);
   }
 }
 
 @keyframes hudWaveIdle {
   0%,
   100% {
-    transform: scaleY(0.16);
+    transform: scaleY(0.22);
   }
   50% {
-    transform: scaleY(0.32);
+    transform: scaleY(0.48);
   }
 }
 

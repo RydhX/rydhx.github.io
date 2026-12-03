@@ -5,6 +5,7 @@ export default function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState<string>('');
   const [isPointerHover, setIsPointerHover] = useState(false);
+  const [isDarkReticle, setIsDarkReticle] = useState(false);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -43,8 +44,12 @@ export default function CustomCursor() {
       }
 
       const interactive = target.closest('a, button, input, textarea');
+      const onVoltSurface = Boolean(target.closest('[data-cursor-surface="volt"]'));
+      const staysVoltOnHover = Boolean(target.closest('[data-cursor-on-volt]'));
       setLabel('');
       setIsPointerHover(Boolean(interactive));
+      // Over #C8FF00 Volt surface, keep cursor Obsidian #0E0E0E unless hovering an element that inverts to #0E0E0E
+      setIsDarkReticle(onVoltSurface && (!interactive || staysVoltOnHover));
     };
 
     window.addEventListener('mousemove', handleMove, { passive: true });
@@ -74,12 +79,24 @@ export default function CustomCursor() {
         <div
           className={`relative flex items-center justify-center transition-all duration-150 ${
             isPointerHover
-              ? 'h-3.5 w-3.5 border border-acid-volt bg-acid-volt/25'
-              : 'h-2 w-2 bg-acid-volt'
+              ? isDarkReticle
+                ? 'h-3.5 w-3.5 border border-[#0E0E0E] bg-[#0E0E0E]/20'
+                : 'h-3.5 w-3.5 border border-acid-volt bg-acid-volt/25'
+              : isDarkReticle
+                ? 'h-2 w-2 bg-[#0E0E0E]'
+                : 'h-2 w-2 bg-acid-volt'
           }`}
         >
-          <span className="pointer-events-none absolute h-[1px] w-3.5 bg-canvas/50" />
-          <span className="pointer-events-none absolute h-3.5 w-[1px] bg-canvas/50" />
+          <span
+            className={`pointer-events-none absolute h-[1px] w-3.5 ${
+              isDarkReticle ? 'bg-[#0E0E0E]/65' : 'bg-canvas/50'
+            }`}
+          />
+          <span
+            className={`pointer-events-none absolute h-3.5 w-[1px] ${
+              isDarkReticle ? 'bg-[#0E0E0E]/65' : 'bg-canvas/50'
+            }`}
+          />
         </div>
       )}
     </div>

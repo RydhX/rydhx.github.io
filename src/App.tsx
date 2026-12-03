@@ -113,10 +113,16 @@ export default function App() {
       return;
     }
 
-    // Footer lives under the sticky curtain: its own box is pinned, so
-    // the real destination is the very end of the document.
+    // Footer lives under the sticky curtain when viewport height allows;
+    // if the footer falls back to normal flow on short/mobile viewports, scroll to its top edge.
     if (targetId === '#contact') {
-      lenis.scrollTo('bottom', { duration: 1.4 });
+      const contactEl = document.getElementById('contact');
+      if (contactEl && window.getComputedStyle(contactEl).position !== 'sticky') {
+        const navOffset = window.innerWidth < 768 ? -92 : -56;
+        lenis.scrollTo(contactEl, { offset: navOffset, duration: 1.25 });
+      } else {
+        lenis.scrollTo('bottom', { duration: 1.4 });
+      }
       return;
     }
 
@@ -155,7 +161,7 @@ export default function App() {
       {/* CURTAIN — solid z-10 sheet that physically slides up to uncover the Footer */}
       <div
         id="curtain"
-        className="relative z-10 bg-monolith-deep shadow-[0_48px_80px_-24px_rgba(0,0,0,0.85)]"
+        className="relative z-10 bg-monolith-deep"
       >
         <main>
           <Hero isReady={isReady} />
@@ -168,12 +174,16 @@ export default function App() {
         {/* Scroll-drawn flight path spanning Hero → Curtain edge */}
         <SpatialPathOverlay isReady={isReady} />
 
-        {/* Curtain lip: hairline that leads the reveal */}
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 z-20 h-px bg-acid-volt" />
+        {/* Curtain lip: crisp 1px #0E0E0E architectural separation leading into Acid Volt footer */}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 z-20 h-px bg-[#0E0E0E]" />
       </div>
 
-      {/* Sticky bottom-0 z-0 Footer, uncovered by the curtain */}
-      <Footer onOpenCommission={handleOpenCommission} />
+      {/* Acid Volt Swiss-Grid Brutalist Footer, uncovered by the curtain */}
+      <Footer
+        onNavigate={handleNavigate}
+        onOpenCommission={handleOpenCommission}
+        onOpenCv={handleOpenCv}
+      />
     </div>
   );
 }

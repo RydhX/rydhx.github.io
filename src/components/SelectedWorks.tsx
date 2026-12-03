@@ -28,7 +28,7 @@ const DROPS: DropItem[] = [
     category: 'THREE.JS / GLSL / WEB WORKER',
     caption: 'Live 3D flood & landslide Monte Carlo simulation engine.',
     image: `${import.meta.env.BASE_URL}assets/aether-cover.webp`,
-    imageFocus: 'object-[50%_56%]',
+    imageFocus: 'object-center',
     variant: 'flood',
     shape: 'cinema',
     align: 'low',

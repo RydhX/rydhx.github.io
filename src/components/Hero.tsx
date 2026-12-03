@@ -10,9 +10,6 @@ interface HeroProps {
   isReady: boolean;
 }
 
-const BASE_LAT = 6.9175;
-const BASE_LNG = 107.6191;
-
 export default function Hero({ isReady }: HeroProps) {
   const heroWrapperRef = useRef<HTMLElement>(null);
   const mechaContainerRef = useRef<HTMLDivElement>(null);
@@ -22,8 +19,6 @@ export default function Hero({ isReady }: HeroProps) {
   const [isHudExploded, setIsHudExploded] = useState(false);
   const lineTopRef = useRef<HTMLSpanElement>(null);
   const lineBottomRef = useRef<HTMLSpanElement>(null);
-  const coordsRef = useRef<HTMLSpanElement>(null);
-  const armorTelemetryRef = useRef<HTMLSpanElement>(null);
 
   // Defer 3D Mecha + Dusk Cityscape WebGL mount by ~180ms so Preloader animates at locked 60fps
   useEffect(() => {
@@ -63,33 +58,6 @@ export default function Hero({ isReady }: HeroProps) {
       }
       mechaRef.current?.destroy();
       mechaRef.current = null;
-    };
-  }, []);
-
-  // Live mouse-reactive Bandung spatial coordinates (DOM ref update, zero React re-renders)
-  useEffect(() => {
-    let raf = 0;
-    const handleMouseMove = (e: MouseEvent) => {
-      const wrapper = heroWrapperRef.current;
-      if (raf || (wrapper && window.scrollY > wrapper.offsetHeight)) return;
-      const clientX = e.clientX;
-      const clientY = e.clientY;
-      raf = window.requestAnimationFrame(() => {
-        if (coordsRef.current) {
-          const nx = clientX / Math.max(window.innerWidth, 1) - 0.5;
-          const ny = clientY / Math.max(window.innerHeight, 1) - 0.5;
-          const lat = (BASE_LAT + ny * 0.0142).toFixed(4);
-          const lng = (BASE_LNG + nx * 0.0186).toFixed(4);
-          coordsRef.current.textContent = `-${lat}° S // ${lng}° E`;
-        }
-        raf = 0;
-      });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      if (raf) window.cancelAnimationFrame(raf);
     };
   }, []);
 
@@ -137,10 +105,6 @@ export default function Hero({ isReady }: HeroProps) {
         onUpdate: () => {
           explodeProgressRef.current = proxy.explode;
           mechaRef.current?.setExplode(proxy.explode);
-          if (armorTelemetryRef.current) {
-            const pct = String(Math.round(proxy.explode * 100)).padStart(3, '0');
-            armorTelemetryRef.current.textContent = `SEP // ${pct}%`;
-          }
           const nextExploded = proxy.explode >= 0.2;
           if (nextExploded !== hudExplodedRef.current) {
             hudExplodedRef.current = nextExploded;
@@ -161,8 +125,6 @@ export default function Hero({ isReady }: HeroProps) {
     <section
       id="top"
       ref={heroWrapperRef}
-      data-path="0.97 0.95"
-      data-path-label="WP.00 // ORIGIN"
       className="relative h-[135svh] w-full bg-monolith-deep md:h-[175svh]"
     >
       {/* Sticky Full-Viewport 3D Japanese Dusk Stage */}
@@ -174,66 +136,6 @@ export default function Hero({ isReady }: HeroProps) {
           className="absolute inset-0 z-20 opacity-0 transition-opacity duration-500 ease-out"
         />
 
-        {/* Ghosted Background-Layer Telemetry Readouts (opacity 0.18-0.22 + mix-blend-screen) */}
-        <div
-          aria-hidden="true"
-          className="hero-fade pointer-events-none absolute inset-x-0 top-0 z-[21] select-none"
-        >
-          <div className="flex items-center justify-between border-b border-canvas/[0.06] px-[3vw] py-2.5 font-mono text-[10px] font-medium uppercase tracking-telemetry text-canvas opacity-[0.22] mix-blend-screen md:py-3 md:text-[11px]">
-            <span className="flex items-center gap-2.5">
-              <span className="font-bold">©26</span>
-              <span className="h-2.5 w-px bg-canvas/30" />
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 bg-canvas/70" />
-                <span>BAY 01 // VANGUARD</span>
-              </span>
-            </span>
-
-            <span className="flex items-center gap-2 tabular-telemetry">
-              <span className="relative flex h-2 w-2 items-center justify-center">
-                <span className="absolute h-full w-full rounded-full border border-canvas/60" />
-                <span className="h-1 w-1 rounded-full bg-canvas" />
-              </span>
-              <span ref={coordsRef} className="hidden sm:inline">
-                -6.9175° S // 107.6191° E
-              </span>
-              <span className="sm:hidden">RX-78V</span>
-            </span>
-
-            <span className="hidden items-center gap-2 md:inline-flex">
-              <span className="h-1.5 w-1.5 bg-canvas/70" />
-              <span>RX-78V // BANDUNG, ID</span>
-            </span>
-          </div>
-        </div>
-
-        {/* Right-Edge Ghosted Vertical Armor Separation Telemetry */}
-        <div
-          aria-hidden="true"
-          className="hero-fade pointer-events-none absolute right-[0.8vw] top-1/2 z-[21] hidden -translate-y-1/2 select-none items-center gap-2 lg:flex"
-        >
-          <span className="rotate-90 whitespace-nowrap font-mono text-[9px] font-medium uppercase tracking-telemetry text-canvas opacity-[0.20] mix-blend-screen">
-            <span className="mr-1.5 inline-block h-1.5 w-1.5 bg-canvas/80 align-middle" />
-            <span ref={armorTelemetryRef} className="tabular-telemetry">
-              SEP // 000%
-            </span>
-          </span>
-        </div>
-
-        {/* Ghosted Bottom Datum Readout */}
-        <div
-          aria-hidden="true"
-          className="hero-fade pointer-events-none absolute inset-x-[3vw] bottom-3 z-[25] select-none"
-        >
-          <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-telemetry text-canvas opacity-[0.19] mix-blend-screen md:text-[10px]">
-            <span className="inline-flex items-center gap-2">
-              <span className="h-1.5 w-1.5 bg-canvas/80" />
-              <span>SYS // HOVER-LOCK ACTIVE</span>
-            </span>
-            <span className="hidden sm:inline">ORBIT ENABLED // SCROLL TO EXPLODE</span>
-          </div>
-        </div>
-
         {/* Subtle lower dusk-to-monolith gradient so display typography stays 100% crisp */}
         <div
           aria-hidden="true"
@@ -241,14 +143,14 @@ export default function Hero({ isReady }: HeroProps) {
         />
 
         {/* Non-interactive Foreground Framing Overlay (pointer-events-none lets OrbitControls drag anywhere) */}
-        <div className="pointer-events-none relative z-30 flex h-full w-full select-none flex-col pt-11 md:pt-12">
-          {/* Anime/Mecha Pilot Comms HUD — clean top-left on mobile, unobstructed left-middle on desktop */}
+        <div className="pointer-events-none relative z-30 flex h-full w-full select-none flex-col pt-6 md:pt-10">
+          {/* Anime/Mecha Pilot Comms HUD */}
           <div className="hero-fade pointer-events-none mt-2 px-[3vw] md:my-auto md:pr-0">
             <PilotCommsHud isExploded={isHudExploded} isReady={isReady} />
           </div>
 
           {/* Monumental Display Name — 100% visual hierarchy framing the floating RX-78V & dusk skyline */}
-          <div className="mt-auto pb-[3.25rem] md:mt-0 md:pb-[2.85rem]">
+          <div className="mt-auto pb-[2.75rem] md:mt-0 md:pb-[2.6rem]">
             <h1 className="font-sans font-extrabold uppercase leading-[0.84] tracking-[-0.06em] text-canvas">
               <span className="block overflow-hidden">
                 <span

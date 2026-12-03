@@ -1,79 +1,68 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import SpatialHairlineOverlay, { type DropVariant } from './SpatialHairlineOverlay';
 import { prefersReducedMotion } from '../lib/lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface ReceiptRow {
+  index: string;
   year: string;
   role: string;
   org: string;
   impact: string;
-  code: string;
   metric: string;
-  coords: string;
   image: string;
   imageFocus: string;
-  variant: DropVariant;
 }
 
-// Strict max 5 words per table cell
+// Concise table cells (5 words max)
 const RECEIPTS: ReceiptRow[] = [
   {
+    index: '01',
     year: '2025—26',
     role: 'SPATIAL FRONTEND ARCHITECT',
     org: 'INTIVA STUDIO',
     impact: 'Shipped enterprise WebGIS at scale',
-    code: 'REC.01 // WEBGIS',
     metric: '1.2M PARCELS @ 60FPS',
-    coords: '-6.8915° S // 107.6107° E',
     image: `${import.meta.env.BASE_URL}assets/foto/gsp-2.webp`,
     imageFocus: 'object-[50%_58%]',
-    variant: 'webgis',
   },
   {
+    index: '02',
     year: '2024—25',
     role: 'GIS & 3D ENGINEER',
     org: 'AETHER LABS',
     impact: 'Built real-time terrain flood engine',
-    code: 'REC.02 // DEM-3D',
     metric: 'LIVE WATERSHED MESH',
-    coords: '-6.9147° S // 107.6098° E',
-    image: `${import.meta.env.BASE_URL}assets/foto/pantai-1.webp`,
-    imageFocus: 'object-[50%_55%]',
-    variant: 'flood',
+    image: `${import.meta.env.BASE_URL}assets/aether-cover.webp`,
+    imageFocus: 'object-center',
   },
   {
+    index: '03',
     year: '2023—24',
     role: 'SPATIAL DATA DESIGNER',
     org: 'DOCI INDEPENDENT',
     impact: 'Directed retail MCDA site models',
-    code: 'REC.03 // MCDA',
-    metric: 'GRAVITY ISOCHRONE ENGINE',
-    coords: '-6.9218° S // 107.6071° E',
-    image: `${import.meta.env.BASE_URL}assets/foto/fotoku-1.webp`,
-    imageFocus: 'object-[50%_38%]',
-    variant: 'mcda',
+    metric: 'VIKOR HEXBIN ENGINE',
+    image: `${import.meta.env.BASE_URL}assets/sdss-cover.webp`,
+    imageFocus: 'object-center',
   },
   {
+    index: '04',
     year: '2022—23',
     role: 'VISUAL & GEOSPATIAL LEAD',
     org: 'BANDUNG URBAN LAB',
     impact: 'Unified cartography and brand systems',
-    code: 'REC.04 // CARTO',
     metric: 'URBAN TELEMETRY GRID',
-    coords: '-6.9175° S // 107.6191° E',
     image: `${import.meta.env.BASE_URL}assets/foto/gsp-1.webp`,
     imageFocus: 'object-center',
-    variant: 'urban',
   },
 ];
 
 const BASE_TILT = -2.5;
 const CARD_WIDTH = 288;
-const CARD_HEIGHT = 236;
+const CARD_HEIGHT = 216;
 
 interface TrackRecordProps {
   onOpenCv: () => void;
@@ -114,7 +103,7 @@ export default function TrackRecord({ onOpenCv }: TrackRecordProps) {
     return () => ctx.revert();
   }, []);
 
-  // Desktop cursor-following floating telemetry plate (gsap.quickTo + velocity tilt)
+  // Desktop cursor-following floating preview plate (gsap.quickTo + velocity tilt)
   useEffect(() => {
     const media = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
     if (!media.matches) return;
@@ -225,7 +214,7 @@ export default function TrackRecord({ onOpenCv }: TrackRecordProps) {
     };
   }, []);
 
-  // Slide 4-frame telemetry reel smoothly when switching hovered row
+  // Slide 4-frame reel smoothly when switching hovered row
   useEffect(() => {
     if (!reelRef.current) return;
     gsap.to(reelRef.current, {
@@ -242,20 +231,16 @@ export default function TrackRecord({ onOpenCv }: TrackRecordProps) {
     <section
       id="receipts"
       ref={sectionRef}
-      data-path="0.96 0.04"
-      data-path-label="WP.03 // RECEIPTS"
       className="relative w-full bg-monolith text-canvas"
     >
-      {/* Top Telemetry Rail */}
+      {/* Top 1px Boundary */}
       <div className="relative z-10 flex items-center justify-between border-b border-monolith-border px-[3vw] py-3 font-mono text-[11px] font-bold uppercase tracking-telemetry">
-        <span className="text-acid-volt">03 — THE RECEIPTS</span>
-        <span className="tabular-telemetry text-canvas/50">
-          VERIFIED TRACK <span className="text-signal-pulse">//</span> 2022—26
-        </span>
+        <span className="text-[#C8FF00]">03 — THE RECEIPTS</span>
+        <span className="tabular-telemetry text-canvas/55">2022 — 2026</span>
       </div>
 
       <div className="relative z-10 w-full">
-        {/* Header Bar + 1 Sharp DOWNLOAD CV Button */}
+        {/* Header Bar + CV Dossier Button */}
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-monolith-border px-[3vw] py-8 md:py-12">
           <h2 className="font-sans text-[clamp(2.4rem,5.6vw,5.4rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.06em] text-canvas">
             THE RECEIPTS
@@ -264,7 +249,7 @@ export default function TrackRecord({ onOpenCv }: TrackRecordProps) {
           <button
             type="button"
             onClick={onOpenCv}
-            className="inline-flex h-12 items-center border border-acid-volt bg-acid-volt px-6 font-mono text-[11px] font-bold uppercase tracking-telemetry text-monolith-deep transition-colors duration-150 hover:border-canvas hover:bg-canvas"
+            className="inline-flex h-12 items-center border border-[#C8FF00] bg-[#C8FF00] px-6 font-mono text-[11px] font-bold uppercase tracking-telemetry text-monolith-deep transition-colors duration-150 hover:border-canvas hover:bg-canvas"
           >
             OPEN CV DOSSIER ↗
           </button>
@@ -300,18 +285,14 @@ export default function TrackRecord({ onOpenCv }: TrackRecordProps) {
                 tabIndex={0}
                 onMouseEnter={() => setActiveIdx(idx)}
                 onFocus={() => setActiveIdx(idx)}
-                className={`receipt-row group grid grid-cols-1 gap-1.5 px-[3vw] py-6 outline-none transition-colors duration-150 hover:bg-acid-volt hover:text-monolith-deep focus-visible:bg-acid-volt focus-visible:text-monolith-deep md:grid-cols-12 md:items-baseline md:gap-4 md:py-8 ${
+                className={`receipt-row group grid grid-cols-1 gap-1.5 px-[3vw] py-6 outline-none transition-colors duration-150 hover:bg-[#C8FF00] hover:text-monolith-deep focus-visible:bg-[#C8FF00] focus-visible:text-monolith-deep md:grid-cols-12 md:items-baseline md:gap-4 md:py-8 ${
                   idx < RECEIPTS.length - 1 ? 'border-b border-monolith-border' : ''
                 }`}
               >
                 <div
                   role="cell"
-                  className="tabular-telemetry flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-telemetry text-acid-volt transition-colors duration-150 group-hover:text-signal-pulse group-focus-visible:text-signal-pulse md:col-span-2"
+                  className="tabular-telemetry flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-telemetry text-[#C8FF00] transition-colors duration-150 group-hover:text-monolith-deep group-focus-visible:text-monolith-deep md:col-span-2"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal-pulse opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
-                  />
                   <span>{row.year}</span>
                 </div>
                 <div
@@ -338,7 +319,7 @@ export default function TrackRecord({ onOpenCv }: TrackRecordProps) {
         </div>
       </div>
 
-      {/* Desktop Cursor-Following Floating Telemetry Preview Plate */}
+      {/* Desktop Cursor-Following Clean Preview Plate */}
       <div
         ref={plateOuterRef}
         aria-hidden="true"
@@ -347,48 +328,34 @@ export default function TrackRecord({ onOpenCv }: TrackRecordProps) {
         <div
           ref={plateInnerRef}
           style={{ opacity: 0, visibility: 'hidden' }}
-          className="w-[288px] origin-center border border-acid-volt bg-monolith-deep text-canvas shadow-[10px_10px_0_0_#0E0E0E] will-change-transform"
+          className="w-[288px] origin-center border border-[#C8FF00] bg-monolith-deep text-canvas shadow-[10px_10px_0_0_#0E0E0E] will-change-transform"
         >
-          {/* Top Telemetry Strip */}
+          {/* Clean Top Strip */}
           <div className="flex items-center justify-between border-b border-monolith-border px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-telemetry">
-            <span className="flex items-center gap-2 text-acid-volt">
-              <span aria-hidden="true" className="relative flex h-2.5 w-2.5 items-center justify-center">
-                <span className="absolute h-full w-full animate-ping rounded-full bg-signal-pulse opacity-60" />
-                <span className="relative h-1.5 w-1.5 rounded-full bg-signal-pulse" />
-              </span>
-              <span>{activeRow.code}</span>
-            </span>
-            <span className="tabular-telemetry text-signal-pulse">{activeRow.year}</span>
+            <span className="text-[#C8FF00]">{activeRow.index}</span>
+            <span className="tabular-telemetry text-canvas/75">{activeRow.year}</span>
           </div>
 
-          {/* 4-Panel Masked Visual Reel + 1px Spatial Hairline Schematics */}
+          {/* 4-Panel Masked Visual Reel (Zero Overlay Clutter) */}
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-monolith">
             <div ref={reelRef} className="h-[400%] w-full will-change-transform">
               {RECEIPTS.map((item) => (
-                <div key={item.code} className="relative h-1/4 w-full overflow-hidden">
+                <div key={item.index} className="relative h-1/4 w-full overflow-hidden">
                   <img
                     src={item.image}
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    className={`h-full w-full object-cover ${item.imageFocus} opacity-75 grayscale contrast-125`}
+                    className={`h-full w-full object-cover ${item.imageFocus}`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-monolith-deep/75 via-transparent to-monolith-deep/25" />
-                  <SpatialHairlineOverlay variant={item.variant} />
                 </div>
               ))}
             </div>
-
-            {/* Pure CSS 1px Corner Crosshair Ticks */}
-            <div className="pointer-events-none absolute inset-2.5 border border-acid-volt/35" />
           </div>
 
-          {/* Bottom Telemetry Readout */}
-          <div className="border-t border-monolith-border px-3 py-2 font-mono uppercase tracking-telemetry">
-            <div className="text-[10px] font-bold text-canvas">{activeRow.metric}</div>
-            <div className="tabular-telemetry mt-0.5 text-[9px] text-acid-volt">
-              {activeRow.coords}
-            </div>
+          {/* Clean Metric Strip */}
+          <div className="border-t border-monolith-border px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-telemetry text-canvas">
+            {activeRow.metric}
           </div>
         </div>
       </div>

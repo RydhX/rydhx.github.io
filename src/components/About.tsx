@@ -262,8 +262,6 @@ export default function About() {
     <section
       id="about"
       ref={sectionRef}
-      data-path="0.02 0.98"
-      data-path-label="WP.02 // GRID"
       className={`relative w-full overflow-hidden bg-canvas transition-colors duration-700 ${ink}`}
     >
       {/* Acid Volt takeover surface — defaults to full-bleed OFF-DUTY, collapses on SERIOUS */}
@@ -301,15 +299,10 @@ export default function About() {
       </div>
 
       <div className="relative z-10">
-        {/* Telemetry rail */}
+        {/* Clean 1px Section Boundary */}
         <div className="flex items-center justify-between border-b border-monolith-border-light px-[3vw] py-3 font-mono text-[11px] font-bold uppercase tracking-telemetry">
           <span>02 — BEHIND THE GRID</span>
-          <span className="flex items-center gap-2 tabular-telemetry">
-            <span aria-hidden="true" className="h-1.5 w-1.5 bg-signal-pulse" />
-            <span>
-              MODE // <span className={isOff ? '' : 'text-monolith/55'}>{isOff ? 'OFF-DUTY' : 'SERIOUS'}</span>
-            </span>
-          </span>
+          <span className="opacity-65">BANDUNG, ID</span>
         </div>
 
         <div className="grid grid-cols-1 pb-28 md:pb-32 lg:grid-cols-12 lg:pb-36">
@@ -349,9 +342,6 @@ export default function About() {
                     className="h-full w-full object-cover object-center"
                   />
                 </div>
-                <span className="absolute bottom-3 left-[3vw] z-30 font-mono text-[10px] font-bold uppercase tracking-telemetry text-canvas mix-blend-difference">
-                  FIG. 03 — {isOff ? 'OFF-DUTY' : 'SERIOUS'}
-                </span>
               </button>
 
               {/* Tilted anime stamp — visible by default in OFF-DUTY with Signal Pulse corner tape */}

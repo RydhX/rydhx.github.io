@@ -12,17 +12,20 @@ import SelectedWorks from './components/SelectedWorks';
 import About from './components/About';
 import TrackRecord from './components/TrackRecord';
 import Footer from './components/Footer';
-import SpatialPathOverlay from './components/SpatialPathOverlay';
 import CommissionDrawer from './components/CommissionDrawer';
 import CvModal from './components/CvModal';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function App() {
   const [isReady, setIsReady] = useState(false);
   const [isCommissionOpen, setIsCommissionOpen] = useState(false);
   const [isCvOpen, setIsCvOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
+  const overlayOpenRef = useRef(false);
+
+  overlayOpenRef.current = isCommissionOpen || isCvOpen;
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -33,7 +36,7 @@ export default function App() {
     lenisRef.current = lenis;
     setLenis(lenis);
 
-    // Pause scroll during initial Chande preloader
+    // Pause scroll during initial preloader
     lenis.stop();
 
     lenis.on('scroll', ScrollTrigger.update);
@@ -45,7 +48,20 @@ export default function App() {
     gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(500, 33);
 
+    let cancelled = false;
+    const safeRefresh = () => {
+      if (cancelled || overlayOpenRef.current || document.body.style.overflow === 'hidden') return;
+      ScrollTrigger.refresh();
+    };
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        window.requestAnimationFrame(safeRefresh);
+      });
+    }
+
     return () => {
+      cancelled = true;
       gsap.ticker.remove(updateLenis);
       lenis.destroy();
       lenisRef.current = null;
@@ -60,7 +76,9 @@ export default function App() {
       lenisRef.current.start();
     }
     window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
+      if (!overlayOpenRef.current && document.body.style.overflow !== 'hidden') {
+        ScrollTrigger.refresh();
+      }
     });
   }, []);
 
@@ -113,15 +131,13 @@ export default function App() {
       return;
     }
 
-    // Footer lives under the sticky curtain when viewport height allows;
-    // if the footer falls back to normal flow on short/mobile viewports, scroll to its top edge.
     if (targetId === '#contact') {
       const contactEl = document.getElementById('contact');
-      if (contactEl && window.getComputedStyle(contactEl).position !== 'sticky') {
-        const navOffset = window.innerWidth < 768 ? -92 : -56;
-        lenis.scrollTo(contactEl, { offset: navOffset, duration: 1.25 });
+      const navOffset = window.innerWidth < 768 ? -92 : -56;
+      if (contactEl && contactEl.offsetHeight > window.innerHeight + navOffset) {
+        lenis.scrollTo(contactEl, { offset: navOffset, duration: 1.2 });
       } else {
-        lenis.scrollTo('bottom', { duration: 1.4 });
+        lenis.scrollTo('bottom', { duration: 1.25 });
       }
       return;
     }
@@ -141,10 +157,10 @@ export default function App() {
       {/* Desktop Reactive Inertial Cursor */}
       <CustomCursor />
 
-      {/* Chande-Style Modular Preloader */}
+      {/* Modular Preloader */}
       <Preloader onComplete={handlePreloaderComplete} />
 
-      {/* Fixed Minimalist Mecha-HUD Topbar (hidden in Hero, shutter-reveals on Page 2) */}
+      {/* Fixed Minimalist Topbar (hidden in Hero, shutter-reveals on Page 2) */}
       <Navbar
         onNavigate={handleNavigate}
         onOpenCommission={handleOpenCommission}
@@ -158,31 +174,18 @@ export default function App() {
       {/* Brutalist-Swiss Interactive CV Dossier Modal */}
       <CvModal isOpen={isCvOpen} onClose={handleCloseCv} />
 
-      {/* CURTAIN — solid z-10 sheet that physically slides up to uncover the Footer */}
-      <div
-        id="curtain"
-        className="relative z-10 bg-monolith-deep"
-      >
-        <main>
-          <Hero isReady={isReady} />
-          <KineticMarquee />
-          <SelectedWorks />
-          <About />
-          <TrackRecord onOpenCv={handleOpenCv} />
-        </main>
+      <main className="relative z-10 bg-monolith-deep">
+        <Hero isReady={isReady} />
+        <KineticMarquee />
+        <SelectedWorks />
+        <About />
+        <TrackRecord onOpenCv={handleOpenCv} />
+      </main>
 
-        {/* Scroll-drawn flight path spanning Hero → Curtain edge */}
-        <SpatialPathOverlay isReady={isReady} />
-
-        {/* Curtain lip: crisp 1px #0E0E0E architectural separation leading into Acid Volt footer */}
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 z-20 h-px bg-[#0E0E0E]" />
-      </div>
-
-      {/* Acid Volt Swiss-Grid Brutalist Footer, uncovered by the curtain */}
+      {/* Hard-Wipe Full Acid Volt (#C8FF00) Brutalist Footer */}
       <Footer
         onNavigate={handleNavigate}
         onOpenCommission={handleOpenCommission}
-        onOpenCv={handleOpenCv}
       />
     </div>
   );

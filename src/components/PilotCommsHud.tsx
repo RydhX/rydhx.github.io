@@ -185,22 +185,9 @@ export default function PilotCommsHud({ isExploded, isReady }: PilotCommsHudProp
           : 'border border-[#F4F4F2]/[0.18]'
       }`}
     >
-      {/* Acid Volt (#B8F200) 1px Corner Crosshair Ticks */}
-      <span aria-hidden="true" className="pointer-events-none absolute -left-[3px] -top-px z-30 h-px w-[8px] bg-acid-volt/90" />
-      <span aria-hidden="true" className="pointer-events-none absolute -left-px -top-[3px] z-30 h-[8px] w-px bg-acid-volt/90" />
-
-      <span aria-hidden="true" className="pointer-events-none absolute -right-[3px] -top-px z-30 h-px w-[8px] bg-acid-volt/90" />
-      <span aria-hidden="true" className="pointer-events-none absolute -right-px -top-[3px] z-30 h-[8px] w-px bg-acid-volt/90" />
-
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-[3px] z-30 h-px w-[8px] bg-acid-volt/90" />
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-[3px] -left-px z-30 h-[8px] w-px bg-acid-volt/90" />
-
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-[3px] z-30 h-px w-[8px] bg-acid-volt/90" />
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-[3px] -right-px z-30 h-[8px] w-px bg-acid-volt/90" />
-
       {/* Desktop Top Telemetry Bar */}
       <div className="hidden items-center justify-between border-b border-[#F4F4F2]/[0.14] px-3 py-1.5 font-mono text-[10px] font-medium uppercase leading-none tracking-telemetry md:flex">
-        <span className="font-bold text-canvas/90">CH.01 // DOCI</span>
+        <span className="font-bold text-canvas/90">CH.01 — DOCI</span>
         <span className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 border border-[#FF1675]/50 bg-[#FF1675]/[0.15] px-1.5 py-[2px]">
             <span
@@ -211,8 +198,6 @@ export default function PilotCommsHud({ isExploded, isReady }: PilotCommsHudProp
               LIVE
             </span>
           </span>
-          <span aria-hidden="true" className="text-canvas/25">//</span>
-          <span className="tabular-telemetry text-canvas/80">140.85 MHz</span>
         </span>
       </div>
 
@@ -304,13 +289,13 @@ export default function PilotCommsHud({ isExploded, isReady }: PilotCommsHudProp
               <span className="hidden tabular-telemetry text-canvas/75 min-[380px]:inline">140.85</span>
             </span>
 
-            {/* Desktop Tactical Sub-Channel Tag */}
+            {/* Desktop Sub-Channel Tag */}
             <span
               className={`hidden font-mono text-[9.5px] font-semibold uppercase leading-none tracking-telemetry md:inline-block ${
                 isExploded ? 'text-signal-pulse' : 'text-acid-volt/85'
               }`}
             >
-              {isExploded ? 'SEP // LOCK-OFF' : isSpeaking ? 'VOICE // TX' : 'VOICE // STBY'}
+              {isExploded ? 'ARMOR UNLOCKED' : isSpeaking ? 'VOICE TX' : 'STANDBY'}
             </span>
           </div>
 

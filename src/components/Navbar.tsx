@@ -177,9 +177,14 @@ export default function Navbar({ onNavigate, onOpenCommission, onOpenCv, isReady
 
     const computeNextActive = (): string => {
       const vh = window.innerHeight;
-      const curtain = document.getElementById('curtain');
-      if (curtain && curtain.getBoundingClientRect().bottom <= vh * 0.65) {
-        return '#contact';
+      const contact = document.getElementById('contact');
+      if (contact) {
+        const cRect = contact.getBoundingClientRect();
+        const atPageBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (cRect.top <= vh * 0.52 || atPageBottom) {
+          return '#contact';
+        }
       }
 
       const ordered = ['#receipts', '#about', '#work'];

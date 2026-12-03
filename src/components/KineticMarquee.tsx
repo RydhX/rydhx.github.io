@@ -11,9 +11,10 @@ function MarqueeCopy({ ariaHidden }: { ariaHidden?: boolean }) {
       {PHRASES.map((phrase) => (
         <span key={phrase} className="flex items-center">
           <span className="whitespace-nowrap">{phrase}</span>
-          <span className="mx-[0.28em] whitespace-nowrap font-mono font-medium tracking-[-0.12em] text-monolith-deep/35">
-            {'//'}
-          </span>
+          <span
+            aria-hidden="true"
+            className="mx-[0.38em] inline-block h-[0.22em] w-[0.22em] shrink-0 bg-monolith-deep/35"
+          />
         </span>
       ))}
     </span>
@@ -23,7 +24,6 @@ function MarqueeCopy({ ariaHidden }: { ariaHidden?: boolean }) {
 export default function KineticMarquee() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const readoutRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -40,7 +40,6 @@ export default function KineticMarquee() {
     let boost = 0;
     let skew = 0;
     let inView = false;
-    let lastReadout = '';
 
     const measure = () => {
       const first = track.querySelector<HTMLElement>('.marquee-copy');
@@ -67,20 +66,11 @@ export default function KineticMarquee() {
       x -= direction * (base + boost) * dt;
       x = gsap.utils.wrap(-copyWidth, 0, x);
 
-      const targetSkew = reduced ? 0 : gsap.utils.clamp(-16, 16, -v * 0.42);
+      const targetSkew = reduced ? 0 : gsap.utils.clamp(-14, 14, -v * 0.38);
       skew += (targetSkew - skew) * 0.14 * dt;
 
       setX(x);
       setSkew(skew);
-
-      if (readoutRef.current) {
-        const dirLabel = direction > 0 ? '+' : '−';
-        const next = `${dirLabel}${String(Math.round(Math.abs(v) * 10)).padStart(3, '0')}`;
-        if (next !== lastReadout) {
-          readoutRef.current.textContent = next;
-          lastReadout = next;
-        }
-      }
     };
 
     const io = new IntersectionObserver(
@@ -112,20 +102,11 @@ export default function KineticMarquee() {
   return (
     <section
       ref={sectionRef}
-      data-path="0.5"
       aria-label="Spatial intelligence, visual firepower, zero boring maps"
       className="relative z-20 w-full overflow-x-clip bg-gradient-to-b from-monolith-deep from-50% to-monolith to-50% py-[2.5vw]"
     >
-      <div className="relative left-1/2 w-[112vw] -translate-x-1/2 -rotate-[2.2deg] border-y-2 border-monolith-deep bg-acid-volt text-monolith-deep">
-        {/* Telemetry rail — live scroll velocity readout */}
-        <div className="flex items-center justify-between border-b border-monolith-deep/25 px-[8vw] py-1.5 font-mono text-[10px] font-bold uppercase tracking-telemetry md:text-[11px]">
-          <span>SCROLL VELOCITY</span>
-          <span className="tabular-telemetry">
-            VEL <span ref={readoutRef}>+000</span>
-          </span>
-        </div>
-
-        <div className="overflow-hidden py-[0.9vw]">
+      <div className="relative left-1/2 w-[112vw] -translate-x-1/2 -rotate-[2.2deg] border-y-2 border-monolith-deep bg-[#C8FF00] text-monolith-deep">
+        <div className="overflow-hidden py-[1.1vw]">
           <div
             ref={trackRef}
             className="flex w-max origin-center font-sans text-[17vw] font-extrabold uppercase leading-[0.8] tracking-[-0.06em] md:text-[10.5vw] lg:text-[8.6vw]"

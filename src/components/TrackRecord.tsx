@@ -258,7 +258,7 @@ export default function TrackRecord() {
           </h2>
 
           <a
-            href="mailto:ridho@doci.studio?subject=CV%20Request%20%E2%80%94%20Ridho%20Alif%20Utama"
+            href="mailto:info@rydhx.art?subject=CV%20Request%20%E2%80%94%20Ridho%20Alif%20Utama"
             className="inline-flex h-12 items-center border border-acid-volt bg-acid-volt px-6 font-mono text-[11px] font-bold uppercase tracking-telemetry text-monolith-deep transition-colors duration-150 hover:border-canvas hover:bg-canvas"
           >
             DOWNLOAD CV ↗

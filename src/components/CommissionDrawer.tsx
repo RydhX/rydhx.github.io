@@ -179,7 +179,7 @@ export default function CommissionDrawer({ isOpen, onClose }: CommissionDrawerPr
       setErrorMessage(
         import.meta.env.DEV
           ? 'DEV HINT: VITE_COMMISSION_API_URL is missing. Add your Cloudflare Worker URL to .env.local and restart Vite to dispatch live emails.'
-          : 'Commission dispatch endpoint is temporarily offline. Please reach out directly via ridho@doci.studio.'
+          : 'Commission dispatch endpoint is temporarily offline. Please reach out directly via info@rydhx.art.'
       );
       return;
     }

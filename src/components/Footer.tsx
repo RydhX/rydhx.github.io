@@ -6,10 +6,10 @@ import { prefersReducedMotion } from '../lib/lenis';
 gsap.registerPlugin(ScrollTrigger);
 
 const SOCIAL_LINKS = [
-  { label: 'EMAIL', href: 'mailto:ridho@doci.studio' },
-  { label: 'LINKEDIN', href: 'https://www.linkedin.com' },
-  { label: 'GITHUB', href: 'https://github.com' },
-  { label: 'INSTAGRAM', href: 'https://www.instagram.com' },
+  { label: 'EMAIL', href: 'mailto:info@rydhx.art' },
+  { label: 'GITHUB', href: 'https://github.com/RydhX' },
+  { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/ridhoalifutama' },
+  { label: 'INSTAGRAM', href: 'https://www.instagram.com/rydhx' },
 ];
 
 interface FooterProps {
@@ -112,7 +112,7 @@ export default function Footer({ onOpenCommission }: FooterProps) {
                 key={link.label}
                 href={link.href}
                 target={link.href.startsWith('http') ? '_blank' : undefined}
-                rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+                rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                 className={`group relative flex h-12 items-center justify-between px-[3vw] font-mono text-xs font-bold uppercase tracking-telemetry text-canvas transition-colors duration-200 hover:bg-monolith-deep/85 focus-visible:bg-monolith-deep/85 md:h-14 md:px-[2.2vw] ${
                   idx % 2 === 1 ? 'border-l border-monolith-border' : ''
                 } ${idx >= 2 ? 'border-t border-monolith-border md:border-t-0' : ''} ${

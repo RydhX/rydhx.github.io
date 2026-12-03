@@ -18,19 +18,21 @@ interface DropItem {
   variant: DropVariant;
   shape: PlateShape;
   align: PlateAlign;
+  href?: string;
 }
 
 const DROPS: DropItem[] = [
   {
     index: '01',
     title: 'AETHER 3D FLOOD ENGINE',
-    category: 'WEBGL / SIMULATION',
-    caption: 'Real-time watershed runoff rendered at sixty frames.',
-    image: `${import.meta.env.BASE_URL}assets/foto/pantai-1.webp`,
-    imageFocus: 'object-[50%_55%]',
+    category: 'THREE.JS / GLSL / WEB WORKER',
+    caption: 'Live 3D flood & landslide Monte Carlo simulation engine.',
+    image: `${import.meta.env.BASE_URL}assets/aether-cover.webp`,
+    imageFocus: 'object-[50%_56%]',
     variant: 'flood',
     shape: 'cinema',
     align: 'low',
+    href: 'https://aether.rydhx.art',
   },
   {
     index: '02',
@@ -131,13 +133,10 @@ function DropPlate({ drop, isDefaultActive }: { drop: DropItem; isDefaultActive?
     </div>
   );
 
-  return (
-    <article
-      data-cursor="VIEW"
-      data-active={isDefaultActive ? '1' : '0'}
-      tabIndex={0}
-      className={`drop-plate group relative flex shrink-0 flex-col outline-none lg:h-full ${shape.article} ${ALIGN[drop.align]}`}
-    >
+  const plateClassName = `drop-plate group relative flex shrink-0 flex-col outline-none lg:h-full ${shape.article} ${ALIGN[drop.align]}`;
+
+  const content = (
+    <>
       {metaFirst && meta}
 
       <div className="relative">
@@ -180,6 +179,33 @@ function DropPlate({ drop, isDefaultActive }: { drop: DropItem; isDefaultActive?
       </div>
 
       {!metaFirst && meta}
+    </>
+  );
+
+  if (drop.href) {
+    return (
+      <a
+        href={drop.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${drop.index} — ${drop.title}`}
+        data-cursor="VIEW"
+        data-active={isDefaultActive ? '1' : '0'}
+        className={plateClassName}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <article
+      data-cursor="VIEW"
+      data-active={isDefaultActive ? '1' : '0'}
+      tabIndex={0}
+      className={plateClassName}
+    >
+      {content}
     </article>
   );
 }

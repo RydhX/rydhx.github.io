@@ -75,7 +75,11 @@ const BASE_TILT = -2.5;
 const CARD_WIDTH = 288;
 const CARD_HEIGHT = 236;
 
-export default function TrackRecord() {
+interface TrackRecordProps {
+  onOpenCv: () => void;
+}
+
+export default function TrackRecord({ onOpenCv }: TrackRecordProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const rowsWrapRef = useRef<HTMLDivElement>(null);
   const plateOuterRef = useRef<HTMLDivElement>(null);
@@ -257,12 +261,13 @@ export default function TrackRecord() {
             THE RECEIPTS
           </h2>
 
-          <a
-            href="mailto:info@rydhx.art?subject=CV%20Request%20%E2%80%94%20Ridho%20Alif%20Utama"
+          <button
+            type="button"
+            onClick={onOpenCv}
             className="inline-flex h-12 items-center border border-acid-volt bg-acid-volt px-6 font-mono text-[11px] font-bold uppercase tracking-telemetry text-monolith-deep transition-colors duration-150 hover:border-canvas hover:bg-canvas"
           >
-            DOWNLOAD CV ↗
-          </a>
+            OPEN CV DOSSIER ↗
+          </button>
         </div>
 
         {/* Bare 4-Row Swiss Matrix */}

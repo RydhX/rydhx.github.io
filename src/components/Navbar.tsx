@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 interface NavbarProps {
   onNavigate: (targetId: string) => void;
   onOpenCommission: () => void;
+  onOpenCv: () => void;
   isReady: boolean;
 }
 
@@ -18,7 +19,7 @@ const NAV_ITEMS = [
   { index: '04', label: 'CONTACT', href: '#contact' },
 ];
 
-export default function Navbar({ onNavigate, onOpenCommission, isReady }: NavbarProps) {
+export default function Navbar({ onNavigate, onOpenCommission, onOpenCv, isReady }: NavbarProps) {
   const headerRef = useRef<HTMLElement>(null);
   const topScanRef = useRef<HTMLSpanElement>(null);
   const bottomScanRef = useRef<HTMLSpanElement>(null);
@@ -299,13 +300,13 @@ export default function Navbar({ onNavigate, onOpenCommission, isReady }: Navbar
             })}
           </nav>
 
-          <a
-            href="#receipts"
-            onClick={(e) => handleClick(e, '#receipts')}
+          <button
+            type="button"
+            onClick={onOpenCv}
             className="flex items-center border-l border-monolith-border px-3.5 font-mono text-[11px] font-bold uppercase tracking-telemetry text-canvas/85 transition-colors duration-150 hover:bg-monolith hover:text-acid-volt focus-visible:text-acid-volt md:px-4"
           >
             CV ↗
-          </a>
+          </button>
 
           <button
             type="button"

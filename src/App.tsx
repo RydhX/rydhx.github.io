@@ -14,12 +14,14 @@ import TrackRecord from './components/TrackRecord';
 import Footer from './components/Footer';
 import SpatialPathOverlay from './components/SpatialPathOverlay';
 import CommissionDrawer from './components/CommissionDrawer';
+import CvModal from './components/CvModal';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [isReady, setIsReady] = useState(false);
   const [isCommissionOpen, setIsCommissionOpen] = useState(false);
+  const [isCvOpen, setIsCvOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -62,12 +64,13 @@ export default function App() {
     });
   }, []);
 
-  // Pause Lenis smooth scroll while the Commission Drawer is open so internal scrolling is native
+  // Pause Lenis smooth scroll while any modal/drawer overlay is open so internal scrolling is native
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!isReady) return;
 
-    if (isCommissionOpen) {
+    const isOverlayOpen = isCommissionOpen || isCvOpen;
+    if (isOverlayOpen) {
       lenis?.stop();
       document.body.style.overflow = 'hidden';
     } else {
@@ -78,14 +81,24 @@ export default function App() {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isCommissionOpen, isReady]);
+  }, [isCommissionOpen, isCvOpen, isReady]);
 
   const handleOpenCommission = useCallback(() => {
+    setIsCvOpen(false);
     setIsCommissionOpen(true);
   }, []);
 
   const handleCloseCommission = useCallback(() => {
     setIsCommissionOpen(false);
+  }, []);
+
+  const handleOpenCv = useCallback(() => {
+    setIsCommissionOpen(false);
+    setIsCvOpen(true);
+  }, []);
+
+  const handleCloseCv = useCallback(() => {
+    setIsCvOpen(false);
   }, []);
 
   const handleNavigate = useCallback((targetId: string) => {
@@ -129,11 +142,15 @@ export default function App() {
       <Navbar
         onNavigate={handleNavigate}
         onOpenCommission={handleOpenCommission}
+        onOpenCv={handleOpenCv}
         isReady={isReady}
       />
 
       {/* Tactical Slide-Over Design Commission & Brief Drawer */}
       <CommissionDrawer isOpen={isCommissionOpen} onClose={handleCloseCommission} />
+
+      {/* Brutalist-Swiss Interactive CV Dossier Modal */}
+      <CvModal isOpen={isCvOpen} onClose={handleCloseCv} />
 
       {/* CURTAIN — solid z-10 sheet that physically slides up to uncover the Footer */}
       <div
@@ -145,7 +162,7 @@ export default function App() {
           <KineticMarquee />
           <SelectedWorks />
           <About />
-          <TrackRecord />
+          <TrackRecord onOpenCv={handleOpenCv} />
         </main>
 
         {/* Scroll-drawn flight path spanning Hero → Curtain edge */}

@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SpatialHairlineOverlay, { type DropVariant } from './SpatialHairlineOverlay';
+import ProjectDeckModal, { type ProjectDeckConfig } from './ProjectDeckModal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,7 +20,14 @@ interface DropItem {
   shape: PlateShape;
   align: PlateAlign;
   href?: string;
+  deck?: ProjectDeckConfig;
 }
+
+const SDSS_JAKSEL_SLIDES = Array.from(
+  { length: 15 },
+  (_, idx) =>
+    `${import.meta.env.BASE_URL}assets/decks/sdss-jaksel/slide-${String(idx + 1).padStart(2, '0')}.webp`
+);
 
 const DROPS: DropItem[] = [
   {
@@ -48,13 +56,23 @@ const DROPS: DropItem[] = [
   {
     index: '03',
     title: 'RETAIL SITE MCDA',
-    category: 'SPATIAL ANALYTICS',
-    caption: 'Multi-criteria gravity scoring for retail site selection.',
+    category: 'ESDA / VIKOR MCDA / GIS',
+    caption: 'Blue Ocean coffee shop site selection across 1,598 South Jakarta hexbins.',
     image: `${import.meta.env.BASE_URL}assets/foto/fotoku-1.webp`,
     imageFocus: 'object-[50%_42%]',
     variant: 'mcda',
     shape: 'square',
     align: 'center',
+    deck: {
+      code: '03',
+      title: 'RETAIL SITE MCDA',
+      category: 'ESDA / VIKOR MCDA / GIS',
+      slides: SDSS_JAKSEL_SLIDES,
+      liveUrl: 'https://rydhx.art/sdss_jaksel/',
+      liveLabel: 'LAUNCH LIVE SDSS ↗',
+      pdfUrl: `${import.meta.env.BASE_URL}assets/sdss-jaksel.pdf`,
+      pdfDownloadName: 'sdss-jaksel.pdf',
+    },
   },
   {
     index: '04',
@@ -105,7 +123,15 @@ const INDEX_POS: Record<PlateAlign, string> = {
   center: '-top-[6vw] -right-[9vw] lg:-top-[11vw]',
 };
 
-function DropPlate({ drop, isDefaultActive }: { drop: DropItem; isDefaultActive?: boolean }) {
+function DropPlate({
+  drop,
+  isDefaultActive,
+  onOpenDeck,
+}: {
+  drop: DropItem;
+  isDefaultActive?: boolean;
+  onOpenDeck: (deck: ProjectDeckConfig) => void;
+}) {
   const shape = SHAPES[drop.shape];
   const metaFirst = drop.align === 'low';
 
@@ -198,6 +224,21 @@ function DropPlate({ drop, isDefaultActive }: { drop: DropItem; isDefaultActive?
     );
   }
 
+  if (drop.deck) {
+    return (
+      <button
+        type="button"
+        onClick={() => onOpenDeck(drop.deck!)}
+        aria-label={`${drop.index} — ${drop.title} (Open slide deck)`}
+        data-cursor="VIEW"
+        data-active={isDefaultActive ? '1' : '0'}
+        className={`${plateClassName} text-left`}
+      >
+        {content}
+      </button>
+    );
+  }
+
   return (
     <article
       data-cursor="VIEW"
@@ -216,6 +257,17 @@ export default function SelectedWorks() {
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const counterIndexRef = useRef<HTMLSpanElement>(null);
+  const [activeDeck, setActiveDeck] = useState<ProjectDeckConfig | null>(null);
+  const [isDeckOpen, setIsDeckOpen] = useState(false);
+
+  const handleOpenDeck = useCallback((deck: ProjectDeckConfig) => {
+    setActiveDeck(deck);
+    setIsDeckOpen(true);
+  }, []);
+
+  const handleCloseDeck = useCallback(() => {
+    setIsDeckOpen(false);
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -381,7 +433,12 @@ export default function SelectedWorks() {
             </div>
 
             {DROPS.map((drop, idx) => (
-              <DropPlate key={drop.index} drop={drop} isDefaultActive={idx === 0} />
+              <DropPlate
+                key={drop.index}
+                drop={drop}
+                isDefaultActive={idx === 0}
+                onOpenDeck={handleOpenDeck}
+              />
             ))}
 
             {/* Tail spacer so the last plate can settle mid-screen */}
@@ -397,6 +454,12 @@ export default function SelectedWorks() {
           />
         </div>
       </div>
+      {/* Reusable Brutalist-Swiss Slide Deck Modal */}
+      <ProjectDeckModal
+        isOpen={isDeckOpen}
+        deck={activeDeck}
+        onClose={handleCloseDeck}
+      />
     </section>
   );
 }
